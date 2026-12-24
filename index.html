@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Weihnachtspost für Sissi</title>
+<meta name="claude:search" content="Interaktive Weihnachtskarte mit Passwort. Zwei 3D-Katzen im Schnee lassen sich streicheln und bekommen einen Schal gestrickt und spielen Becherpong und Volleyball, danach springt ein Geschenk auf. Mit Brief und Fotos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b3a7c">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--denim:#34578f;--deep:#1f3866;--pink:#ffc9d9;--rose:#e02552;--sun:#ffd447;--ink:#1b2a4a;--spring:cubic-bezier(.3,1.55,.45,1);--soft:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#2b3a7c}
+body{margin:0;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body:not([data-s=stick]){height:100svh;overflow:hidden;background:linear-gradient(#2b3a7c,#6a63a8 34%,#d99bb4 58%,#ffd9c7 72%,#eef0fc 73%) fixed}
+h1,h2,h3{font-family:Grandstander,"Comic Sans MS",cursive;font-weight:800;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,64px)}h2{font-size:clamp(32px,4.4vw,50px)}
+p{margin:0;text-wrap:pretty}a{color:inherit}button,input{font:inherit}
+.btn{font:800 18px/1.1 Grandstander,cursive;color:var(--ink);background:var(--sun);border:0;border-radius:16px;min-height:54px;padding:16px 26px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;box-shadow:0 5px 0 #c9950f,0 12px 24px #0d1f4233;position:relative;touch-action:manipulation;transition:transform .18s var(--spring),box-shadow .18s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #c9950f,0 18px 28px #0d1f4233}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9950f}
+.btn.w{background:#fff;box-shadow:0 4px 0 #c4cbe0,0 8px 18px #0d1f4226;font-size:16px;min-height:46px;padding:12px 18px 9px}.btn.w:hover{box-shadow:0 6px 0 #c4cbe0,0 12px 20px #0d1f4226}
+body[data-s=stick] .btn::after{content:"";position:absolute;inset:5px;border:2px dashed #1b2a4a59;border-radius:11px;pointer-events:none}
+:focus-visible:not([tabindex="-1"]){outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--rose)!important}
+#welt{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none}
+body[data-s=stick] #welt{z-index:20;pointer-events:none}
+body.hand,body.hand *{cursor:grab!important}
+#ctl{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
+#ctl button{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 #0d1f4226;transition:transform .2s var(--spring)}#ctl button:hover{transform:scale(1.1) rotate(-6deg)}
+#ctl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.aus .an,.ein .aus_{display:none}
+.herz{position:fixed;z-index:45;pointer-events:none;width:28px;animation:up 1.3s ease-out both}@keyframes up{from{opacity:0;scale:.2}25%{opacity:1;scale:1.1}to{translate:var(--dx) -110px;opacity:0;rotate:var(--r)}}
+#blase{position:fixed;left:0;top:0;z-index:30;pointer-events:none;background:#fff;color:var(--ink);font:800 16px/1.15 Grandstander,cursive;padding:11px 15px 8px;border-radius:16px;box-shadow:0 5px 16px #0d1f4233;opacity:0;transition:opacity .3s;white-space:nowrap}
+#blase::after{content:"";position:absolute;left:50%;bottom:-7px;width:16px;height:16px;margin-left:-8px;background:inherit;rotate:45deg;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-s="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<canvas id="welt" aria-hidden="true"></canvas>
+<div id="ctl"><button id="bpause" class="ein" aria-label="Bewegung anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="an" d="M9 6v12M15 6v12"/><path class="aus_" d="M8 5.500v13l10-6.500Z"/></svg></button></div>
+<div id="blase" aria-hidden="true"></div><div id="ruf" aria-hidden="true"></div>
+
+<style>
+.ueber{position:fixed;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(5.5svh,26px) 18px 20px;color:#fff}
+.ueber>*{pointer-events:auto}
+#schloss::before{content:"";position:absolute;inset:0 0 auto;height:62%;z-index:-1;pointer-events:none;background:radial-gradient(60% 80% at 50% 12%,#1c2560d9,#1c256000)}#schloss h1{text-shadow:0 3px 18px #1b235a66;animation:ab .9s var(--spring) both}#schloss>p{font-size:19px;max-width:32em;margin-top:12px;text-shadow:0 1px 10px #1b235a88;animation:ab .9s .12s var(--spring) both}
+@keyframes ab{from{translate:0 -46px;opacity:0}}
+#kette{position:relative;width:min(640px,100%);margin-top:4px}
+#kette svg{display:block;width:100%;overflow:visible}
+.kugel{transform-box:fill-box;transform-origin:50% 0;animation:pendel 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.47s)}@keyframes pendel{from{rotate:-4deg}to{rotate:4deg}}
+.kugel .glas{fill:#ffffff30;stroke:#ffffffc9;stroke-width:2.5;transition:fill .3s}.kugel .kap{fill:#ffe39a}.kugel text{font:800 36px Grandstander,cursive;fill:#fff;text-anchor:middle;opacity:0;scale:.2;transform-box:fill-box;transform-origin:center;transition:scale .35s var(--spring),opacity .15s}
+.kugel.da .glas{fill:var(--c);stroke:#fff}.kugel.da text{opacity:1;scale:1}.kugel .gl{fill:#fff;opacity:.55}.kugel.neu .glas{stroke:var(--sun);stroke-width:4}
+#wort{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:20px;border:0;cursor:pointer}
+#kette:focus-within .kugel.neu .glas{animation:blink 1.1s infinite}@keyframes blink{50%{stroke-width:7;stroke:#fff}}
+#kette.nein{animation:nein .5s}@keyframes nein{20%,60%{translate:-14px 0}40%,80%{translate:14px 0}}
+#kette.ja .kugel{animation:weg 1s var(--soft) both;animation-delay:calc(var(--i)*55ms)}@keyframes weg{30%{translate:0 26px;rotate:0deg}to{translate:calc((var(--i) - 3.5)*60px) -90vh;rotate:220deg}}
+#tipp{min-height:30px;font:600 18px/1.35 Grandstander,cursive;margin-top:4px;text-shadow:0 1px 10px #1b235a99}
+#schloss.weg h1,#schloss.weg>p,#schloss.weg #tipp{opacity:0;transition:opacity .4s}
+@media(max-width:600px){#schloss>p{font-size:17px}#kette{margin-top:8px}}
+</style>
+<main>
+<section class="ueber" id="schloss">
+  <h1>Frohe Weihnachten, Sissi</h1>
+  <p>Yuna und Mika bewachen eine Kiste mit vier Siegeln. Ohne Passwort lassen sie niemanden durch.</p>
+  <form id="kette" autocomplete="off"><svg viewBox="0 0 640 150" aria-hidden="true" id="kugeln"></svg><input id="wort" type="text" maxlength="12" aria-label="Passwort, acht Buchstaben" aria-describedby="tipp" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go"></form>
+  <p id="tipp" aria-live="polite">Zwei Namen, acht Buchstaben, acht Pfoten.</p>
+</section>
+
+<style>
+#tafel{background:#fff;color:var(--ink);border-radius:24px;padding:16px 28px 14px;box-shadow:0 12px 40px #1b235a40;max-width:560px;animation:ab .7s var(--spring) both}
+#tafel h2{font-size:clamp(25px,3.2vw,34px)}#tafel p{margin-top:6px;font-size:17px}
+#stand{display:flex;gap:12px;justify-content:center;margin-top:10px}#spiel{padding-top:18px}@media(max-width:700px){#spiel{padding-top:74px}#tafel{padding:14px 18px 12px}#tafel p{font-size:16px}}
+.schnurr{flex:1;max-width:170px;font:800 16px/1 Grandstander,cursive;text-align:left}.schnurr i{display:block;height:14px;border-radius:9px;background:#e8ebf6;margin-top:6px;overflow:hidden}.schnurr i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--rose);width:calc(var(--v)*100%);transition:width .35s var(--soft)}
+.punkt{width:34px;height:34px;opacity:.25;filter:grayscale(1);transition:all .45s var(--spring)}.punkt.da{opacity:1;filter:none;rotate:360deg;scale:1.12}
+#ring{position:fixed;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;border:5px solid #fff;opacity:0;z-index:4;will-change:transform}#ring.jetzt{border-color:var(--sun);border-width:9px}
+#ziel{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px;border-radius:50%;pointer-events:none;border:3px dashed #fff;opacity:0;z-index:4}
+#ruf{position:fixed;left:50%;top:44%;z-index:6;pointer-events:none;font:800 clamp(40px,8vw,84px)/1 Grandstander,cursive;color:#fff;text-shadow:0 5px 0 var(--rose),0 14px 34px #1b235a77;translate:-50% -50%;opacity:0;white-space:nowrap}
+#ruf.los{animation:ruf 1.1s var(--soft)}@keyframes ruf{0%{opacity:0;scale:.3;rotate:-9deg}25%{opacity:1;scale:1.12;rotate:3deg}70%{opacity:1;scale:1}to{opacity:0;scale:1.05;translate:-50% -95%}}
+#hand{position:fixed;left:0;top:0;z-index:7;width:64px;pointer-events:none;opacity:0;transition:opacity .4s}#hand svg{width:100%;animation:streich 1.5s ease-in-out infinite alternate;filter:drop-shadow(0 4px 8px #1b235a66)}@keyframes streich{from{translate:-38px 0;rotate:-12deg}to{translate:30px 6px;rotate:8deg}}
+#skip{position:fixed;left:16px;bottom:16px}
+#ruf{z-index:46!important}
+body:not([data-s=stick])::before{content:"";position:fixed;inset:0;background:#0b1034;opacity:0;transition:opacity 1.1s}body.nacht::before{opacity:.80!important}
+#tafel.geheim{background:#121844e6;color:#fff;box-shadow:0 0 0 2px #ffd44766,0 14px 50px #0007;transition:background-color .6s}#tafel.geheim p{font:600 clamp(19px,2.3vw,23px)/1.35 Grandstander,cursive;color:#ffe7a8;max-width:24em;margin-inline:auto}
+.siegel{display:flex;gap:9px;align-items:center;flex:1;justify-content:flex-start}.siegel i{width:30px;height:30px;border-radius:50%;background:#ffd447;box-shadow:inset 0 0 0 5px #d99a22;transition:all .5s var(--spring)}.siegel i.weg{background:none;box-shadow:inset 0 0 0 2.5px #ffffff59;scale:.8}.siegel i.jetzt{animation:brich .7s .45s var(--soft) both}@keyframes brich{0%{background:#ffd447;box-shadow:inset 0 0 0 5px #d99a22;scale:1}40%{scale:1.5;rotate:30deg}100%{background:none;box-shadow:inset 0 0 0 2.5px #ffffff59;scale:.8}}
+#tafel.geheim #stand{align-items:center}
+#strick{width:min(480px,82vw,50svh)}#strick canvas{display:block;width:100%;height:auto;border-radius:16px;background:linear-gradient(#f3f5fc,#e6eaf7)}
+#strick .paar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-6px}#strick button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;font:800 16px/1 Grandstander,cursive;color:var(--ink);display:grid;justify-items:center;gap:2px;user-select:none;-webkit-user-select:none}#strick button svg{width:clamp(66px,17vw,84px);transition:transform .12s var(--spring);filter:drop-shadow(0 5px 0 #1b2a4a26)}#strick button:hover svg{transform:rotate(-12deg)}#strick button:active svg{transform:scale(.86) rotate(30deg)}#strick button.los svg{animation:roll .35s var(--soft)}@keyframes roll{to{rotate:180deg}}
+.team{flex:1;text-align:left;font:800 15px/1.2 Grandstander,cursive}.team span{display:flex;gap:3px;margin-top:4px}.team svg{width:24px;height:24px;transition:transform .5s var(--spring),opacity .4s}.team .leer{opacity:.18;transform:rotate(160deg) scale(.7)}
+#kraftb{position:fixed;left:0;top:0;width:18px;height:150px;border-radius:10px;background:#1b2a4a55;border:3px solid #fff;opacity:0;z-index:5;pointer-events:none;overflow:hidden}#kraftb i{position:absolute;inset:0;transform-origin:50% 100%;background:linear-gradient(0deg,#ffd447,#ff8a1f 55%,#e02552)}
+</style>
+<section class="ueber" id="spiel" hidden>
+  <div id="tafel"><h2 id="sh" tabindex="-1" style="outline:0"></h2><p id="sp" aria-live="polite"></p><div id="stand"></div></div>
+  <button class="btn w" id="skip">Spiel überspringen</button>
+  <div id="ziel"></div><div id="ring"></div><div id="kraftb"><i></i></div>
+  <div id="hand" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M23 34V12.500a4.500 4.500 0 0 1 9 0V27l0-3a4.500 4.500 0 0 1 9 0v4a4.500 4.500 0 0 1 9 0v3a4 4 0 0 1 8 0v11c0 11-7 18-17 18-9 0-13-4-17-11l-8-14c-2.500-4.500 3-8 6.500-4Z" fill="#fff" stroke="#1b2a4a" stroke-width="2.800" stroke-linejoin="round"/></svg></div>
+</section>
+</main>
+
+<div id="stick" hidden>
+<style>
+#stick{overflow-x:clip;position:relative;z-index:5;background:#ffd447;--gelb:#ffd447;--himmel:#8fcbff;--pink:#ff9dbb;--flieder:#cbb5ff;--minze:#b5ecce}
+.band{--bg:var(--gelb);background:var(--bg);padding:clamp(84px,11vw,150px) max(7vw,30px);position:relative}.in{max-width:1180px;margin:auto;position:relative;z-index:2}
+.welle::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;margin-bottom:-1px;background:radial-gradient(circle at 50% 100%,var(--bg) 25px,#0000 26px) 50% 0/52px 26px repeat-x;pointer-events:none}
+#stick h2{font-size:clamp(44px,7.4vw,100px);line-height:.94;letter-spacing:-.015em}
+#faden{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.btn.r{background:var(--rose);color:#fff;box-shadow:0 5px 0 #96102f,0 12px 24px #0d1f4226}.btn.r:hover{box-shadow:0 8px 0 #96102f,0 18px 28px #0d1f4226}body[data-s=stick] .btn.r::after{border-color:#ffffff80}
+.bu{display:inline-block;transition:transform .6s var(--spring),opacity .3s;transition-delay:calc(var(--i)*26ms)}.vor .bu{transform:translateY(.7em) rotate(14deg) scale(.6);opacity:0}.bu:hover{transform:translateY(-.12em) rotate(-7deg);transition-delay:0s}
+.reif{position:fixed;left:0;top:0;z-index:6;border-radius:50%;pointer-events:none;border:26px solid #d9a468;box-shadow:inset 0 0 0 3px #8a5a2d,0 0 0 3px #8a5a2d,0 20px 60px #0d1f4288}
+#hero{min-height:100svh;display:grid;align-items:center;padding-block:70px 190px;overflow:hidden}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;width:100%}
+#hero h1{font-size:clamp(58px,10.4vw,150px);line-height:.88;letter-spacing:-.02em;color:var(--rose)}
+#hero p{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:26px 0 28px;max-width:22em}
+#hoop{width:112%;max-width:min(600px,72svh);justify-self:center;display:block;overflow:visible;animation:wiege 7s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes wiege{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.post .m{transform:scale(0) rotate(-90deg);transform-box:fill-box;transform-origin:center;transition:transform .7s var(--spring);transition-delay:calc(.5s + var(--i)*90ms);cursor:pointer}
+.open .post .m{transform:none}.post .m:hover{transform:scale(1.18) rotate(10deg)!important;transition-delay:0s}
+.post text{opacity:0;transition:opacity .7s .3s}.open .post text{opacity:1}
+@media(max-width:760px){#hero{padding-top:58px;align-items:start}#hero .in{grid-template-columns:minmax(0,1fr);text-align:center;gap:14px}#hoop{order:-1;width:100%;max-width:min(82vw,37svh)}#hero h1{font-size:clamp(54px,17.5vw,84px)}#hero p{margin:16px auto 18px;font-size:18px}}
+</style>
+<section class="band" id="hero"><div class="in"><div><h1 id="hh" tabindex="-1" style="outline:0">Du lernst sticken!</h1><p>In einem echten Workshop, auf deine eigenen Klamotten. Vorher noch ein paar Worte.</p><a class="btn r" href="#brief">Weiterlesen</a></div>
+<svg id="hoop" viewBox="0 0 600 620" role="img" aria-label="Stickrahmen mit der Aufschrift Stickworkshop für Sissi"></svg></div></section>
+
+<style>
+#brief{--bg:var(--pink);background:var(--bg);position:relative;transition:background-color .7s;height:calc(var(--n)*62svh + 135svh)}#brief::before{transition:background .7s}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;z-index:2}
+.satz{position:absolute;inset:0;padding:56px max(8vw,34px) 170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3svh,34px);text-align:center;visibility:hidden}
+.satz p{font:800 clamp(29px,4.9vw,66px)/1.1 Grandstander,cursive;letter-spacing:-.01em;max-width:17em;text-wrap:balance}
+.satz p span{display:inline-block;opacity:0;transform:translateY(.45em) rotate(5deg);transition:opacity .35s,transform .5s var(--spring)}.satz p span.an{opacity:1;transform:none}
+.satz .mo{width:clamp(84px,12vw,150px);overflow:visible;flex:none}
+.satz figure{margin:0;background:#fff;padding:10px;border-radius:8px;box-shadow:0 18px 44px #7a1f4638;flex:none;rotate:var(--ro,-4deg);transition:rotate .4s var(--spring)}.satz figure:hover{rotate:0deg}.satz img{display:block;height:min(38svh,430px);width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+@media(min-width:860px){.satz.mf{flex-direction:row;gap:6vw;text-align:left}.satz.mf p{max-width:10.5em}.satz.mf img{height:min(58svh,560px)}}
+#brief.flach{height:auto;padding-block:80px}.flach .pin{height:auto;position:static}.flach .satz{position:static;visibility:visible;padding-block:24px}.flach .satz p span{opacity:1;transform:none}
+</style>
+<section class="welle" id="brief" style="--n:11"><div class="pin"><div class="satz mf"><figure style="--ro:-5deg"><img src="baby.jpg" width="900" height="1200" alt="Minh als kleiner Junge mit der neugeborenen Sissi im Arm"></figure><p>Hi Sissi, danke, dass es dich gibt.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Pfote"></svg><p>Dass du für mich da bist ... schon immer und danke, dass ich dein Bruder sein darf.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Gänseblümchen"></svg><p>Ich hab in den letzten Monaten viel von dir lernen dürfen, über Gefühle, Emotionen, Beziehungen.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Tanne"></svg><p>Und du hast viel über dich gelernt und bist richtig daran gewachsen.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Herz"></svg><p>Ich bin unglaublich stolz auf dich, wie stark, reflektiert und ehrlich du zu anderen und dir selber bist.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Volleyball"></svg><p>Wie du über deinen eigenen Schatten gesprungen bist und jetzt auch für mich da bist und mich unterstützt.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Gänseblümchen"></svg><p>Ich hab großen Respekt davor, was du schon geschafft hast und bin sehr dankbar, dich meine Schwester nennen zu dürfen.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Zitrone"></svg><p>Ich bin auch immer für dich da und hab immer ein offenes Ohr für dich.</p></div><div class="satz mf"><figure style="--ro:4deg"><img src="schule.jpg" width="900" height="1200" alt="Sissi mit gelber Brille an der Hand von Minh mit Schultüte"></figure><p>Weil du bist meine Familie.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Tanne"></svg><p>Ich freue mich sehr mit dir hier zu sein und wünsche dir und uns schöne, entspannte Tage als Familie.</p></div><div class="satz"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true" data-mo="Herz"></svg><p>Frohe Weihnachten, Sissi! Ich hab dich lieb.</p></div></div></section>
+
+<style>
+#wahl{--bg:#fff;padding:0;background:#fff}
+#wahl .kopfz{padding:clamp(84px,10vw,140px) max(7vw,30px) clamp(38px,5vw,64px);text-align:center;position:relative;z-index:2}#wahl .kopfz p{font-size:clamp(18px,1.7vw,22px);margin:18px auto 0;max-width:26em}
+.karten{display:flex;position:relative;z-index:2}
+.karte{--bg:var(--himmel);flex:1 1 0;border:0;background:var(--bg);color:var(--ink);min-height:min(76svh,680px);padding:0;cursor:pointer;position:relative;overflow:hidden;text-align:center;transition:flex-grow .7s var(--soft);touch-action:manipulation}
+.karte+.karte{--bg:var(--pink)}
+@media(hover:hover) and (min-width:701px){.karte:hover{flex-grow:1.28}}
+.karte .bild{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:140px}.karte .bild svg{width:min(62%,360px);overflow:visible;transform:rotate(calc(var(--ry,0deg)*2.4)) scale(1);transition:transform .7s var(--spring)}.karte:hover .bild svg{transform:rotate(calc(var(--ry,0deg)*2.4)) scale(1.1)}
+.karte div{position:absolute;left:24px;right:24px;bottom:clamp(30px,5vw,56px)}.karte b{font:800 clamp(32px,4.3vw,58px)/.98 Grandstander,cursive;display:block;letter-spacing:-.01em}.karte small{font-size:clamp(16px,1.4vw,19px);display:block;margin-top:9px}
+.karte .auf{position:absolute;right:clamp(18px,3vw,36px);top:clamp(18px,3vw,36px);width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .5s var(--spring)}.karte:hover .auf{transform:rotate(90deg) scale(1.12)}.auf svg{width:26px;stroke:var(--ink);stroke-width:3;stroke-linecap:round;fill:none}
+.karte .pick{position:absolute;left:clamp(14px,3vw,34px);top:clamp(14px,3vw,34px);width:clamp(70px,9vw,110px);transform:scale(0) rotate(-120deg);transition:transform .7s var(--spring);z-index:2}.karte[data-da] .pick{transform:none}
+.karte:focus-visible{outline-offset:-10px;box-shadow:inset 0 0 0 10px var(--rose)!important}
+dialog{--bg:var(--himmel);border:0;padding:0;border-radius:36px;max-width:min(1040px,calc(100vw - 28px));max-height:calc(100svh - 28px);width:100%;color:var(--ink);background:var(--bg);overflow:auto;overscroll-behavior:contain}dialog[data-k="1"]{--bg:var(--pink)}
+dialog::backdrop{background:#1b2a4a99}dialog[open]{animation:auf .6s var(--spring)}dialog[open]::backdrop{animation:ein .3s}@keyframes auf{from{scale:.55;rotate:-7deg;opacity:0}}@keyframes ein{from{opacity:0}}
+.offen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(22px,4vw,54px);padding:clamp(22px,4vw,52px)}
+.offen img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;border:clamp(11px,1.5vw,17px) solid #e0ac72;box-shadow:0 0 0 3px #8a5a2d,0 22px 50px #1b2a4a33;animation:rein .9s .08s var(--spring) both}@keyframes rein{from{scale:.4;rotate:-70deg}}
+.offen h3{font-size:clamp(23px,2.5vw,30px)}.offen .tag{display:block;font:800 clamp(62px,8.6vw,112px)/.84 Grandstander,cursive;letter-spacing:-.03em;margin:14px 0 14px}.offen .tag small{display:block;font-size:.5em;line-height:1;letter-spacing:-.01em}
+.offen #d3{font-weight:600;font-size:19px;line-height:1.35}.offen #d4{margin:14px 0 0}.offen dl{margin:16px 0 24px;display:grid;gap:7px}.offen dl div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px}.offen dt{font-weight:600}.offen dd{margin:0}
+#zu{position:sticky;float:right;top:16px;margin:16px 16px -68px 0;width:52px;height:52px;border-radius:50%;border:0;background:#fff;cursor:pointer;z-index:3;font:600 28px/1 Figtree;color:var(--ink);transition:transform .4s var(--spring)}#zu:hover{transform:rotate(90deg)}
+#msg{background:var(--gelb);padding:clamp(30px,5vw,58px) max(7vw,30px);display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;position:relative;z-index:2;animation:ab .6s var(--spring)}#txt{font:800 clamp(24px,3.2vw,42px)/1.12 Grandstander,cursive;max-width:22em}
+@media(max-width:700px){.karten{flex-direction:column}.karte{min-height:min(62svh,480px)}.karte .bild{padding-bottom:104px}.karte .bild svg{width:min(56vw,230px)}.offen{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.offen img{width:min(58vw,260px)}.offen dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section id="wahl" class="welle"><div class="kopfz"><h2>Such dir einen aus</h2><p>Zwei Workshops, zwei Karten. Mach beide auf. Die Anmeldung übernehme ich.</p></div>
+<div class="karten"><button class="karte" data-k="0" aria-haspopup="dialog"><span class="bild"></span><svg class="pick" viewBox="0 0 100 100" aria-hidden="true"></svg><span class="auf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><div><b>Mending Stitches</b><small>Auf deine eigenen Klamotten</small></div></button><button class="karte" data-k="1" aria-haspopup="dialog"><span class="bild"></span><svg class="pick" viewBox="0 0 100 100" aria-hidden="true"></svg><span class="auf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span><div><b>Mini Stitches</b><small>Kleine Motive, falls der andere Termin nicht klappt</small></div></button></div>
+<div id="msg" hidden><p id="txt" aria-live="polite"></p><button class="btn r" id="copy">Nachricht kopieren</button></div></section>
+<dialog id="dlg" aria-labelledby="dt"><button id="zu" aria-label="Karte schließen">×</button><div class="offen"><img id="di" alt="" width="858" height="858"><div><h3 id="dt"></h3><span class="tag"><span id="d1"></span><small id="d2"></small></span><p id="d3"></p><p id="d4"></p><dl id="d5"></dl><button class="btn r" id="nimm">Den nehme ich</button></div></div></dialog>
+
+<style>
+#kat{--bg:var(--flieder)}#kat .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:center}
+#kat .kopf{position:relative;width:min(100%,400px);justify-self:center;animation:pendel 4s ease-in-out infinite alternate;transform-origin:50% -20px}#kat .kopf img{display:block;width:100%;height:auto;border-radius:50%;border:clamp(14px,2vw,22px) solid #e0ac72;box-shadow:0 0 0 3px #8a5a2d,0 24px 54px #3d1f8033}
+#kat .kopf::before{content:"";position:absolute;left:50%;top:-22px;width:64px;height:28px;margin-left:-32px;border-radius:8px;background:linear-gradient(90deg,#fbe08d,#b98a2d);z-index:1}
+#kat p{font-size:clamp(19px,1.8vw,23px);line-height:1.45;margin:24px 0 28px;max-width:26em}.reihe{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){#kat .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}#kat .kopf{width:min(62vw,260px)}#kat .reihe{justify-content:center}}
+#jacke{--bg:var(--minze)}
+#jacke .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px clamp(24px,4vw,60px);align-items:center}#jacke p{margin-top:20px;font-size:19px}
+#mot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:360px;margin:22px 0}
+#mot button{aspect-ratio:1;border:0;border-radius:50%;background:#fff;padding:14%;cursor:pointer;touch-action:manipulation;transition:transform .3s var(--spring),background-color .2s}#mot button:hover{transform:translateY(-5px) rotate(-8deg)}
+#mot button[aria-pressed=true]{background:var(--gelb);transform:scale(1.14)}#mot svg{width:100%;height:100%;display:block}
+#coat{width:100%;display:block;touch-action:manipulation}#coat [data-c]{cursor:crosshair}
+.sew{animation:sew .8s linear}@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:760px){#jacke .in{grid-template-columns:minmax(0,1fr)}#mot{max-width:none}}
+footer{--bg:var(--gelb)!important;text-align:center;padding-bottom:max(330px,44svh)!important}footer p{margin:18px auto 26px;font-size:20px}footer .reihe{justify-content:center}
+#macht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:30px auto 40px;gap:clamp(8px,2.4vw,28px)}#macht button{border:0;background:none;color:var(--ink);font:800 clamp(13.5px,1.7vw,20px)/1.1 Grandstander,cursive;padding:0;cursor:pointer}#macht svg{display:block;width:100%;aspect-ratio:1;margin:0 auto 12px;padding:20%;background:#fff;border-radius:50%;overflow:visible;transition:transform .4s var(--spring),background-color .25s}#macht button:hover svg{transform:translateY(-8px) rotate(-8deg)}#macht button[aria-pressed=true] svg{background:var(--pink);transform:scale(1.08)}
+</style>
+<section class="band welle" id="kat"><div class="in"><div class="kopf"><img src="katherine.jpg" width="234" height="234" alt="Katherine mit einem kleinen gestickten Rahmenmännchen in der Hand"></div><div><h2>Katherine zeigt dir, wie</h2><p>Sie leitet beide Workshops. Auf Instagram heißt sie Katoy, kommt aus Peru, lebt in Deutschland und stickt alles von Hand. Sogar Haustierporträts.</p><div class="reihe"><a class="btn r" href="https://www.instagram.com/katoylop/" target="_blank" rel="noopener">@katoylop</a><a class="btn w" href="https://linktr.ee/katoylop" target="_blank" rel="noopener">Workshops und Shop</a></div></div></div></section>
+<section class="band welle" id="jacke"><div class="in"><div><h2>Schon mal üben</h2><p>Motiv aussuchen, auf die Jacke tippen.</p><div id="mot" role="group" aria-label="Motiv auswählen"></div><div class="reihe"><button class="btn w" id="auto">Irgendwohin</button><button class="btn w" id="undo">Auftrennen</button></div></div>
+<svg id="coat" viewBox="40 40 620 490" role="img" aria-label="Jeansjacke zum Besticken"></svg></div></section>
+<footer class="band welle"><div class="in"><h2>Die zwei haben Superkräfte</h2><div id="macht"><button data-m="meer" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>Meereskraft</button><button data-m="sterne" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>Sternenglanz</button><button data-m="pixel" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>Pixelsprung</button></div><div class="reihe"><button class="btn r" id="bball">Volleyball werfen</button><button class="btn w" id="brolle">Garnrolle rollen</button></div></div></footer>
+<svg id="faden" aria-hidden="true"><path fill="none" stroke="#9d1238" stroke-width="5" stroke-linecap="round" transform="translate(1 2)" opacity=".35"/><path fill="none" stroke="#e02552" stroke-width="5" stroke-linecap="round"/><g id="nadel"><path d="M-4 0L46 -3.500Q56 0 46 3.500Z" fill="#dfe5ee" stroke="#6d7890" stroke-width="1.500"/><path d="M4 0H14" stroke="#6d7890" stroke-width="2.500" stroke-linecap="round"/></g></svg>
+</div>
+<noscript><p style="padding:20px;color:#fff">Für diese Karte muss JavaScript an sein.</p></noscript>
+
+<script>/* Karte ist bewusst stumm */const Ton=new Proxy({},{get:()=>()=>{}});</script>
+<script>
+const COATS={mika:{eye:'#8d9fad',nose:'#f497a4'},yuna:{eye:'#c3ad48',nose:'#dd8d86'}};
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- Garn: Satinstich als Muster ---------- */
+const made={};
+function sat(c,a=30){
+  const id='s'+c.slice(1)+'_'+Math.round(a+360);
+  if(!made[id]){made[id]=1;
+    const mix=(k)=>{const n=parseInt(c.slice(1),16);return'rgb('+[16,8,0].map(s=>{const v=n>>s&255;return Math.round(k>0?v+(255-v)*k:v*(1+k))})+')'};
+    const rows=[.16,-.05,.06,-.1,.22,0,-.07,.12];
+    $('defs').insertAdjacentHTML('beforeend',`<pattern id="${id}" width="34" height="${rows.length*2.6}" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><rect width="34" height="30" fill="${mix(-.24)}"/>${rows.map((k,i)=>{const o=(i*13)%34,y=i*2.6+1.3;return`<path d="M${o-33} ${y}h32M${o+1} ${y}h32" stroke="${mix(k)}" stroke-width="2.1" stroke-linecap="round"/>`}).join('')}</pattern>`)}
+  return`url(#${id})`}
+const P=(d,c,a,x='')=>`<path d="${d}" fill="${sat(c,a)}" stroke="#0002" stroke-width="1" stroke-linejoin="round" ${x}/>`;
+const E=(x,y,r,s,c,a=20,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${s}" fill="${sat(c,a)}" ${t}/>`;
+const L=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function catHead(k){const c=COATS[k],y=k=='mika',mi=s=>s+`<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
+  const fur=y?mi(P('M15 50C5 26 6 4 18 5C31 6 43 20 47 34Z','#ffffff',70,'style="stroke:#a9b0c0"')+P('M18 42C11 25 12 11 19 12C28 14 36 24 39 32Z','#ffb5b8',75))+`<ellipse cx="50" cy="57" rx="37" ry="34" fill="${sat('#ffffff',12)}" stroke="#a9b0c0"/>`+mi(P('M15 48C15 36 27 26 41 24C43 34 32 42 24 45Z','#84675a',40)+P('M33 26Q38 23 42 24Q43 31 37 33Z','#3a2e30',40))+E(50,36,2.6,4.5,'#3a2e30',80)
+  :mi(P('M13 46L16 14Q18 8 24 12L46 28Z','#4b4039',70)+P('M20 34L22 20L36 29Z','#e8b3ab',80))+E(50,57,42,34,'#4b4039',12)+P('M50 24C34 22 22 30 20 42C30 52 42 48 48 44Z','#c4702f',30)+P('M80 60C90 58 92 66 88 74C82 84 74 84 70 80Z','#c4702f',30)+L('M57 26L58 38M66 28L65 40M75 34L72 44','#211c1c',3.6)+P('M48 34C49 50 38 58 28 72Q34 90 50 91Q66 90 72 72C62 58 51 50 52 34Z','#ffffff',4);
+  return fur+[33,67].map(x=>`<ellipse cx="${x}" cy="54" rx="8.500" ry="9" fill="${c.eye}"/><ellipse cx="${x+(x<50?.8:-.8)}" cy="54" rx="5.600" ry="7.800" fill="#17161f"/><circle cx="${x+2.5}" cy="50.500" r="2.500" fill="#fff"/>`).join('')+P('M44 65H56L50 72Z',c.nose,0)+L('M50 72V74Q45 81 40 76M50 74Q55 81 60 76','#4a3440',2.4)+L('M27 70L7 67M27 75L8 79M73 70L93 67M73 75L92 79',y?'#a9b0c0':'#fff',1.6)}
+/* Volleyball mit drei mal drei Bahnen */
+const vb=(()=>{const R=42,at=(a,k=R)=>[50+k*Math.cos(a*Math.PI/180),50+k*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');let fill='',line='';
+  for(let i=0;i<3;i++){const o=i*120,l0=[at(0,0),at(o-86,24),at(o-58)],l1=[at(o+38,16),at(o-42,24),at(o-20)],l2=[at(o+44,29),at(o+6,27),at(o+20)],p=(a,b,c)=>`M${a[0]}Q${a[1]} ${a[2]}A${R} ${R} 0 0 1 ${b[2]}Q${b[1]} ${b[0]}Z`;
+    fill+=P(p(l0,l1),['#ffd447','#3f7bd6','#ffd447'][i],o-50)+P(p(l1,l2),'#ffffff',o-50)+P(`M${l2[0]}Q${l2[1]} ${l2[2]}A${R} ${R} 0 0 1 ${at(o+62)}Z`,['#3f7bd6','#ffd447','#3f7bd6'][i],o-50);line+=[l0,l1,l2].map(l=>`M${l[0]}Q${l[1]} ${l[2]}`).join('')}
+  return E(50,50,R,R,'#ffffff',15)+fill+L(line,'#27406f',2.3)+`<circle cx="50" cy="50" r="${R}" fill="none" stroke="#27406f" stroke-width="2"/>`})();
+const M={
+  'Gänseblümchen':Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 50 50)">${E(50,23,7.500,20,'#ffffff',90,'stroke="#aab3c6" stroke-width="1.2"')}</g>`).join('')+E(50,50,13,13,'#ffc928',40),
+  'Volleyball':vb,
+  'Pfote':E(50,65,25,21,'#e8487c',20)+E(20,42,9.500,13,'#e8487c',80,'transform="rotate(-24 20 42)"')+E(39,24,10,14,'#e8487c',90)+E(62,24,10,14,'#e8487c',90)+E(81,42,9.500,13,'#e8487c',80,'transform="rotate(24 81 42)"'),
+  'Herz':P('M50 88C10 60 6 40 12 26C20 10 42 10 50 30C58 10 80 10 88 26C94 40 90 60 50 88Z','#ff6f9b',-30),
+  'Tanne':P('M44 78H56V94H44Z','#96603a',90)+P('M50 38L84 80Q50 88 16 80Z','#2f8a5b',70)+P('M50 22L76 58Q50 66 24 58Z','#379b68',110)+P('M50 6L68 36Q50 43 32 36Z','#46ad78',80)+E(38,52,4,4,'#ff6f9b')+E(60,54,4,4,'#ffd447')+E(48,74,4,4,'#ffd447')+E(68,74,4,4,'#ff6f9b')+E(30,75,4,4,'#ffffff'),
+  'Zitrone':P('M14 60C14 34 38 20 62 26C68 20 80 20 82 26C84 32 80 38 78 42C86 66 66 86 42 82C36 88 24 88 20 82C18 76 16 70 14 60Z','#ffd93b',-35)+P('M64 26C66 10 82 6 92 10C90 22 78 30 64 26Z','#2f8a5b',-25),
+  'Yuna':catHead('yuna'),'Mika':catHead('mika')};
+const put=(n,x,y,s,r=0,cls='',i=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s/100}) translate(-50 -50)"><g class="${cls}" style="--i:${i}">${M[n]}</g></g>`;
+
+document.querySelectorAll('.pick').forEach(e=>e.innerHTML=M['Gänseblümchen']);
+/* ---------- Stickrahmen ---------- */
+$('defs').insertAdjacentHTML('beforeend','<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3cf9d"/><stop offset=".5" stop-color="#d9a468"/><stop offset="1" stop-color="#b87e45"/></linearGradient><linearGradient id="brass"><stop stop-color="#fbe08d"/><stop offset="1" stop-color="#b98a2d"/></linearGradient><pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 1.500H6M0 4.500H6" stroke="#dfe6f2" stroke-width=".8"/><path d="M1.500 0V6M4.500 0V6" stroke="#e9eef7" stroke-width=".8"/></pattern>');
+const ring=[['Yuna',182,190,118,-8],['Mika',418,190,118,8],['Volleyball',300,140,86,0],['Gänseblümchen',102,262,62,0],['Gänseblümchen',498,262,62,15],['Zitrone',150,412,82,-10],['Tanne',450,412,96,0],['Herz',300,512,74,0],['Pfote',222,490,64,-14],['Pfote',378,490,64,14]];
+$('hoop').innerHTML=`<ellipse cx="312" cy="352" rx="282" ry="276" fill="#0d1f4255"/><circle cx="300" cy="330" r="266" fill="url(#weave)"/>
+<g class="post">${ring.map((r,i)=>put(...r,'m',i)).join('')}<text x="300" y="322" text-anchor="middle" font-family="Grandstander,cursive" font-weight="800" font-size="54" fill="${sat('#e8487c',62)}">Stickworkshop</text><text x="300" y="384" text-anchor="middle" font-family="Grandstander,cursive" font-weight="800" font-size="46" fill="${sat('#34578f',62)}">für Sissi</text></g>
+<circle cx="300" cy="330" r="270" fill="none" stroke="#7a4f27" stroke-width="28"/><circle cx="300" cy="330" r="270" fill="none" stroke="url(#wood)" stroke-width="24"/><circle cx="300" cy="330" r="271" fill="none" stroke="#8a5a2d88" stroke-width="2"/>
+<path d="M280 28H294V74H280ZM306 28H320V74H306Z" fill="url(#brass)"/><rect x="262" y="38" width="76" height="13" rx="4" fill="#d9b04a"/><rect x="334" y="29" width="28" height="31" rx="6" fill="url(#brass)"/><path d="M341 31V58M348 31V58M355 31V58" stroke="#8f6a1f" stroke-width="2"/>`;
+
+document.querySelectorAll('.post .m').forEach(e=>e.addEventListener('pointerenter',()=>Ton.stich()));
+/* ---------- Kartenbilder ---------- */
+const bilder=document.querySelectorAll('.karte .bild');bilder[0].innerHTML=`<svg viewBox="0 0 100 100">${M['Gänseblümchen']}</svg>`;bilder[1].innerHTML=`<svg viewBox="0 0 200 200">${put('Zitrone',74,66,122,-10)}${put('Herz',156,120,80,12)}${put('Volleyball',72,156,76)}</svg>`;
+/* ---------- Jacke ---------- */
+const j='#4a72b3',k='#3f65a4',st=(d)=>`<path d="${d}" fill="none" stroke="#ffd98a" stroke-width="2.600" stroke-dasharray="7 4" pointer-events="none"/>`;
+$('defs').insertAdjacentHTML('beforeend',[['jn',j],['jk',k],['jd','#365891']].map(([i,c])=>`<pattern id="${i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="5" height="5" fill="${c}"/><path d="M0 1H5" stroke="#fff" stroke-opacity=".17"/><path d="M0 3.500H5" stroke="#0d1f42" stroke-opacity=".14"/></pattern>`).join(''));
+const sl='M208 94C158 106 130 146 116 226L66 432L146 456L196 290Z',mir=s=>`<g transform="matrix(-1 0 0 1 700 0)">${s}</g>`;
+const sleeve=`<path data-c d="${sl}" fill="url(#jk)" stroke="#27406f" stroke-width="3"/><path data-c d="M72 408L62 446Q61 452 67 454L140 476Q146 477 148 471L153 433Z" fill="url(#jd)" stroke="#27406f" stroke-width="3"/>`+st('M76 416L150 440M206 104C168 116 142 150 128 226L82 410');
+const half=`<path data-c d="M228 208H312V276L270 296L228 276Z" fill="url(#jk)" stroke="#27406f" stroke-width="2.500"/><path data-c d="M224 194H316V222L270 236L224 222Z" fill="url(#jd)" stroke="#27406f" stroke-width="2.500"/><circle cx="270" cy="218" r="6" fill="url(#brass)"/>`+st('M194 184H336M234 228V272L270 289L306 272V228M240 296L226 466M300 296L312 466M206 102L198 288V466');
+$('coat').innerHTML=`<path d="M290 66Q350 40 410 66L372 120H328Z" fill="#233f72"/>${sleeve}${mir(sleeve)}<path data-c d="M206 94L292 62L350 128L408 62L494 94L506 280L500 470H200L194 280Z" fill="url(#jn)" stroke="#27406f" stroke-width="3" stroke-linejoin="round"/>${half}${mir(half)}<path data-c d="M334 118H366V470H334Z" fill="url(#jk)" stroke="#27406f" stroke-width="2"/><path data-c d="M198 466H502V506Q502 512 496 512H204Q198 512 198 506Z" fill="url(#jd)" stroke="#27406f" stroke-width="3"/>${st('M206 474H494M206 504H494M340 130V464M360 130V464')}${[160,226,292,358,424,489].map(y=>`<circle cx="350" cy="${y}" r="7.500" fill="url(#brass)" stroke="#8f6a1f"/>`).join('')}<path data-c d="M292 60L256 84L300 160L350 120Z" fill="url(#jd)" stroke="#27406f" stroke-width="3" stroke-linejoin="round"/><path data-c d="M408 60L444 84L400 160L350 120Z" fill="url(#jd)" stroke="#27406f" stroke-width="3" stroke-linejoin="round"/>${st('M266 87L303 149L340 120M434 87L397 149L360 120')}<g id="sewn" pointer-events="none"></g>`;
+let pick='Volleyball';const sewn=$('sewn');
+const sew=(n,x,y,s=58)=>{Ton.stich();sewn.insertAdjacentHTML('beforeend',put(n,x,y,s,(Math.random()*24-12)|0,'sew'))};
+[[238,304],[262,314],[288,312],[310,300]].forEach(p=>sew('Gänseblümchen',...p,24));
+$('mot').innerHTML=Object.keys(M).map(n=>`<button aria-label="${n}" aria-pressed="${n==pick}" data-n="${n}"><svg viewBox="0 0 100 100" aria-hidden="true">${M[n]}</svg></button>`).join('');
+$('mot').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=b.dataset.n;for(const x of $('mot').children)x.setAttribute('aria-pressed',x==b)};
+$('coat').addEventListener('click',e=>{if(!e.target.closest('[data-c],circle'))return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('coat').getScreenCTM().inverse());sew(pick,p.x,p.y)});
+const spots=[[270,380],[430,390],[430,150],[120,330],[580,330],[260,140],[270,440],[430,320],[96,430],[604,430]];let si=0;
+$('auto').onclick=()=>{const s=spots[si++%spots.length];sew(pick,s[0]+Math.random()*16-8,s[1]+Math.random()*16-8)};
+$('undo').onclick=()=>sewn.lastElementChild?.remove();
+
+/* ---------- Workshops ---------- */
+const WS=[{t:'Mending Stitches',b:'mending.jpg',a:'Hände sticken kleine Gänseblümchen auf den Taschenrand einer Jeans',d:'17.',m:'Januar',z:'Sonntag, 11 bis 14 Uhr<br>MAPITA in Köln',p:'Hier geht es um das, was du lernen wolltest: Kleidung verzieren und reparieren. Du probierst Spezialstiche und Motive direkt an deinen Sachen aus. Es gibt Vorlagen, oder du entwirfst selbst was.',l:[['Mitbringen','Jeans, Bluse oder Hemd, am besten ohne Elastan'],['Vorkenntnisse','Keine nötig, Material ist dabei'],['Adresse','Dellbrücker Hauptstraße 139, 51069 Köln']],s:'Ich nehme Mending Stitches am 17. Januar.'},
+{t:'Mini Stitches',b:'mini.jpg',a:'Stickrahmen mit kleinen Motiven wie Eis, Zitrone, Ananas und Sonnenbrille',d:'21.',m:'Februar',z:'Sonntag, 11 bis 14 Uhr<br>MAPITA in Köln',p:'Die Alternative, falls du am 17. Januar nicht kannst. Du lernst die Grundstiche und stickst kleine Motive auf eine Baumwolltasche oder ein Kleidungsstück.',l:[['Motive','Aus der Auswahl vor Ort oder eigene, je nach Niveau'],['Vorkenntnisse','Keine nötig, Material ist dabei'],['Adresse','Dellbrücker Hauptstraße 139, 51069 Köln']],s:'Ich nehme Mini Stitches am 21. Februar.'}];
+let auf=0;const karten=[...document.querySelectorAll('.karte')],dlg=$('dlg');
+karten.forEach((k,i)=>{k.onclick=()=>{auf=i;const w=WS[i];$('di').src=w.b;$('di').alt=w.a;$('dt').textContent=w.t;$('d1').textContent=w.d;$('d2').textContent=w.m;$('d3').innerHTML=w.z;dlg.dataset.k=i;$('d4').textContent=w.p;$('d5').innerHTML=w.l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');Ton.stich();k.style.cssText='';dlg.showModal();dlg.scrollTop=0};
+ k.onpointermove=e=>{if(still||e.pointerType=='touch')return;const r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');k.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*12+'deg')};k.onpointerleave=()=>k.style.cssText=''});
+$('zu').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+$('nimm').onclick=()=>{dlg.close();karten.forEach((k,i)=>k.toggleAttribute('data-da',i==auf));$('txt').textContent='„'+WS[auf].s+'“';$('msg').hidden=false;$('copy').textContent='Nachricht kopieren';Ton.glanz();$('msg').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(WS[auf].s);$('copy').textContent='Kopiert, jetzt an Minh schicken'}catch{const r=document.createRange();r.selectNodeContents($('txt'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Text ist markiert, bitte kopieren'}};
+/* ---------- Kugeln und Passwort ---------- */
+const farb=['#e02552','#ffb52e','#2f8a5b','#3f7bd6','#e02552','#ffb52e','#2f8a5b','#3f7bd6'],bogen=x=>16+44*(1-((x-320)/320)**2);
+$('kugeln').innerHTML=`<path d="M-400 -46Q-120 30 0 16Q320 104 640 16Q760 30 1040 -46" fill="none" stroke="#ffffffb0" stroke-width="2.500"/>`+farb.map((c,i)=>{const x=54+i*76,y=bogen(x);return`<g transform="translate(${x} ${y.toFixed(1)})"><g class="kugel" style="--i:${i};--c:${c}"><path d="M0 0V14" stroke="#fff" stroke-width="2.500"/><rect class="kap" x="-8" y="12" width="16" height="10" rx="3"/><circle class="glas" cx="0" cy="53" r="32"/><path class="gl" d="M-20 44Q-16 30 -4 28Q-15 34 -16 46Z"/><text y="66"></text></g></g>`}).join('');
+const kug=[...document.querySelectorAll('.kugel')],wort=$('wort'),PW='yunamika';let alt='',frei=false;
+const zeig=()=>{const v=wort.value.toLowerCase().replace(/[^a-zäöüß]/g,'').slice(0,8);kug.forEach((k,i)=>{k.classList.toggle('da',i<v.length);k.classList.toggle('neu',i==v.length);if(v[i])k.lastElementChild.textContent=v[i].toUpperCase()});if(v.length>alt.length)Ton.glocke(v.length-1);alt=v;return v};zeig();
+const tipps=['Fast! Wer sitzt denn da unten im Schnee?','Erst die Dreifarbige, dann die Weiße. Ohne Leerzeichen.','Na gut: Yuna und Mika, zusammengeschrieben.'];let fehl=0;
+const pruef=()=>{if(frei)return;const v=zeig();if(v==PW)return rein();if(v.length<8)return;Ton.falsch();$('kette').classList.remove('nein');void $('kette').offsetWidth;$('kette').classList.add('nein');$('tipp').textContent=tipps[Math.min(fehl++,2)];setTimeout(()=>{if(!frei){wort.value='';zeig()}},650)};
+wort.oninput=()=>{if(zeig().length==8)setTimeout(pruef,220)};$('kette').onsubmit=e=>{e.preventDefault();const v=zeig();if(v.length==8)pruef();else $('tipp').textContent='Da fehlen noch Buchstaben. Es sind acht.'};
+/* ---------- Ablauf ---------- */
+let S=null;const ruf=t=>{const r=$('ruf');r.textContent=t;r.classList.remove('los');void r.offsetWidth;r.classList.add('los')};
+const herzen=(x,y,n=1)=>{if(still)return;for(let i=0;i<n;i++){const h=document.createElement('div');h.className='herz';h.style.cssText=`left:${x-14+Math.random()*50-25}px;top:${y-24+Math.random()*20-10}px;--dx:${Math.random()*70-35}px;--r:${Math.random()*50-25}deg;animation-delay:${i*80}ms`;h.innerHTML='<svg viewBox="0 0 100 100"><path d="M50 88C10 60 6 40 12 26C20 10 42 10 50 30C58 10 80 10 88 26C94 40 90 60 50 88Z" fill="#ff5f8f" stroke="#fff" stroke-width="7"/></svg>';document.body.append(h);setTimeout(()=>h.remove(),1500+i*80)}};
+function rein(){frei=true;wort.blur();wort.disabled=true;Ton.glanz();$('kette').classList.add('ja');$('schloss').classList.add('weg');$('tipp').textContent='';ruf('Offen!');if(S){S.cats.forEach(c=>c.vy=2.1);setTimeout(()=>Ton.miau(true),500);setTimeout(()=>Ton.miau(false),850)}setTimeout(()=>Ton.music(),1300);setTimeout(()=>{$('schloss').hidden=true;$('spiel').hidden=false;S&&!still?streicheln():enthuellen()},1500)}
+let phase='',satt=[0,0];
+function streicheln(){phase='pet';S.geh('pet');$('sh').textContent='Erst mal Hallo sagen';$('sp').textContent='Streich über Yuna und Mika, bis beide schnurren.';$('stand').innerHTML=S.cats.map((c,i)=>`<div class="schnurr">${c.name}<i id="s${i}" style="--v:0"></i></div>`).join('');$('sh').focus({preventScroll:true});$('hand').style.opacity=1}
+const neuTafel=(h,p)=>{$('tafel').style.animation='none';void $('tafel').offsetWidth;$('tafel').style.animation='';$('sh').textContent=h;$('sp').textContent=p};
+/* ---------- Stricken: Maschen im Takt, daraus wird ein Herz ---------- */
+const HERZ=['.##..##.','########','########','.######.','..####..','...##...'],WF={r:['#dd2048','#ff7d97','#a01033'],w:['#fff1e0','#ffffff','#d9bfa2']};let K=null;
+const kugelS=f=>`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="32" fill="${WF[f][0]}"/><g fill="none" stroke="${WF[f][2]}" stroke-width="2.600" stroke-linecap="round" opacity=".75"><path d="M12 32Q36 14 66 28M9 43Q38 24 71 40M12 56Q42 36 70 52"/><path d="M26 14Q14 40 30 71M40 10Q30 40 46 73M55 14Q50 42 60 67"/></g><path d="M20 26Q28 15 40 14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+function stricken(){phase='strick';$('hand').style.opacity=0;neuTafel('Den beiden ist kalt','Strick einen Schal. Tipp das passende Knäuel, wenn eine Masche im Ring ist.');
+ $('stand').innerHTML=`<div id="strick"><canvas width="920" height="470" aria-hidden="true"></canvas><div class="paar"><button id="mw" aria-label="Weiße Masche">${kugelS('w')}<b>Weiß</b></button><button id="mr" aria-label="Rote Masche">${kugelS('r')}<b>Rot</b></button></div></div>`;
+ const zellen=[];for(let y=5;y>=0;y--)for(let x=0;x<4;x++)zellen.push({x,y,f:HERZ[y][x]=='#'?'r':'w'});K={cv:$('strick').firstChild,q:zellen,da:[],lauf:[],flug:[],weg:[],txt:[],t:0,sp:.9,n:0,serie:0,stich:0,wack:0,fertig:0,garn:{r:0,w:0},last:0};
+ for(const[id,f]of[['mw','w'],['mr','r']])$(id).addEventListener('pointerdown',e=>{e.preventDefault();masche(f)});for(const[id,f]of[['mw','w'],['mr','r']])$(id).onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();masche(f)}};S.tiefer();requestAnimationFrame(strickLauf)}
+const RX=196,NY=92,tempo=()=>Math.min(1,K.n/20),zx=c=>460+(c-3.5)*46,zy=r=>150+r*37;
+function vmasche(g,x,y,f,s=1,a=1){const[c,h,d]=WF[f];g.save();g.translate(x,y);g.scale(s,s);g.globalAlpha=a;g.lineCap='round';for(const m of[-1,1]){g.save();g.scale(m,1);g.strokeStyle=d;g.lineWidth=20;g.beginPath();g.moveTo(17,-15);g.quadraticCurveTo(13,3,3,17);g.stroke();g.strokeStyle=c;g.lineWidth=16;g.stroke();g.strokeStyle=h;g.lineWidth=3;g.globalAlpha=a*.7;g.beginPath();g.moveTo(14,-14);g.quadraticCurveTo(10,1,2,12);g.stroke();g.restore()}g.restore()}
+function schlinge(g,x,y,f,s=1){const[c,h,d]=WF[f];g.save();g.translate(x,y);g.scale(s,s);g.lineCap='round';for(const[k,w]of[[d,19],[c,14],[h,3]]){g.strokeStyle=k;g.lineWidth=w;g.beginPath();g.ellipse(0,8,15,27,0,-Math.PI*.95,Math.PI*.0);g.stroke();g.beginPath();g.moveTo(-15,8);g.quadraticCurveTo(-13,30,-4,40);g.moveTo(15,8);g.quadraticCurveTo(13,30,4,40);g.stroke()}g.restore()}
+function nadel(g,x1,y1,x2,y2,c1,c2){g.lineCap='round';g.strokeStyle=c2;g.lineWidth=16;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.strokeStyle=c1;g.lineWidth=5;g.beginPath();g.moveTo(x1,y1-4);g.lineTo(x2,y2-3);g.stroke()}
+function strickLauf(t){if(phase!='strick'||!K)return;const dt=Math.min(.04,(t-(K.last||t))/1e3);K.last=t;if(!S.pause)strickStep(dt);strickBild();requestAnimationFrame(strickLauf)}
+function strickStep(dt){K.t+=dt;K.sp-=dt;const v=250+tempo()*190;if(K.sp<=0&&K.q.length){K.lauf.push({x:960,z:K.q.shift()});K.sp=(.92-tempo()*.36)*(Math.random()<.2+tempo()*.2?.62:1)}
+ for(const m of K.lauf)m.x-=v*dt;const f=K.lauf[0];if(f&&f.x<RX-62){K.lauf.shift();fallen(f,'Verpasst')}
+ for(const m of K.flug){m.u+=dt*3.4;if(m.u>=1&&!m.ok){m.ok=1;for(const x of[m.z.x,7-m.z.x])K.da.push({x,y:m.z.y,f:m.z.f,p:0})}}K.flug=K.flug.filter(m=>m.u<1);for(const d of K.da)d.p=Math.min(1,d.p+dt*4);for(const w of K.weg){w.vy+=900*dt;w.y+=w.vy*dt;w.x+=w.vx*dt;w.r+=dt*6}K.weg=K.weg.filter(w=>w.y<560);for(const x of K.txt)x.t+=dt;K.txt=K.txt.filter(x=>x.t<.8);K.stich=Math.max(0,K.stich-dt*6);K.wack=Math.max(0,K.wack-dt*3);for(const g in K.garn)K.garn[g]=Math.max(0,K.garn[g]-dt*3);
+ if(!K.fertig&&K.n>=24&&!K.flug.length){K.fertig=.001;ruf('Kuschelig!');$('sp').textContent='Fertig! Anprobe.'}if(K.fertig){const a=K.fertig;K.fertig+=dt;if(a<.9&&K.fertig>=.9)S.schal();if(a<2.9&&K.fertig>=2.9)raetsel(2,pong)}}
+function fallen(m,t){K.weg.push({x:m.x,y:NY,vx:(Math.random()-.5)*160,vy:-160,r:0,f:m.z.f});K.q.push(m.z);K.serie=0;K.wack=1;K.txt.push({t:0,s:t,x:RX+60,c:'#8a93ad'})}
+function masche(f){if(phase!='strick'||!K||K.fertig)return;K.garn[f]=1;K.stich=1;const k=$(f=='r'?'mr':'mw');k.classList.remove('los');void k.offsetWidth;k.classList.add('los');const m=K.lauf[0],d=m?Math.abs(m.x-RX):999;if(d>58){K.wack=.6;return}K.lauf.shift();if(m.z.f!=f){fallen(m,'Falsche Farbe');return}treffer(m,d<18);}
+function treffer(m,gut){K.n++;K.serie++;K.flug.push({x:m.x,z:m.z,u:0});K.txt.push({t:0,s:gut?'Perfekt!':'Gut',x:RX+40,c:gut?'#dd2048':'#1b2a4a'});$('sp').textContent=K.serie>=5?`${K.serie} Maschen in Folge!`:`${K.n} von 24 Maschen`;if(K.serie%6==0){const c=S.cats[(K.serie/6)%2];c.vy=2.1;S.funkeln&&S.funkeln(c)}}
+function strickBild(){const g=K.cv.getContext('2d');g.clearRect(0,0,920,470);const bob=Math.sin(K.t*6)*2,wk=Math.sin(K.t*40)*6*K.wack;g.save();g.translate(wk,0);
+ /* Vorlage und Gestrick */g.globalAlpha=1;for(let y=0;y<6;y++)for(let x=0;x<8;x++)vmasche(g,zx(x),zy(y),HERZ[y][x]=='#'?'r':'w',.9,.13);const rol=K.fertig?Math.max(0,K.fertig-.5):0;g.save();if(rol){g.translate(460,260);g.scale(Math.max(0,1-rol*2.4),1+rol*.4);g.rotate(rol*1.4);g.translate(-460,-260)}for(const d of K.da){const p=d.p,s=p<1?1.35-.35*p+Math.sin(p*9)*.10*(1-p):1;vmasche(g,zx(d.x)+Math.sin(K.t*2+d.y)*.8,zy(d.y),d.f,s*1.02)}g.restore();
+ /* Garn von den Knäueln */for(const[f,x0]of[['w',225],['r',695]]){const a=K.garn[f],sag=70-60*a;g.strokeStyle=WF[f][2];g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(x0,480);g.bezierCurveTo(x0-60,400+sag+Math.sin(K.t*3)*8,90+a*20*Math.sin(K.t*50),300+sag,RX-8,NY+36);g.stroke();g.strokeStyle=WF[f][0];g.lineWidth=5;g.stroke()}
+ /* Nadeln, Maschen */nadel(g,RX-50,NY+bob*.4,960,NY-10,'#f6d3a6','#c48a4c');for(const m of[...K.lauf].reverse()){const n=Math.max(0,1-Math.abs(m.x-RX)/110);schlinge(g,m.x,NY-6+Math.sin(K.t*7+m.x*.02)*2,m.z.f,1+n*.22)}
+ const st=K.stich;nadel(g,-30-st*6,NY+168-st*20,RX-36+st*46,NY+34-st*34,'#e6b27c','#a8692f');
+ const f=K.lauf[0],nah=f&&Math.abs(f.x-RX)<58;g.strokeStyle=nah?WF[f.z.f][0]=='#fff1e0'?'#c79a63':'#dd2048':'#1b2a4a55';g.lineWidth=nah?9:5;g.setLineDash(nah?[]:[13,10]);g.beginPath();g.arc(RX,NY+6,nah?52+Math.sin(K.t*22)*2:50,0,7);g.stroke();g.setLineDash([]);
+ for(const m of K.flug){const u=m.u,e=u*u*(3-2*u);for(const x of[m.z.x,7-m.z.x]){const X_=m.x+(zx(x)-m.x)*e,Y_=NY+(zy(m.z.y)-NY)*e-Math.sin(u*Math.PI)*70;vmasche(g,X_,Y_,m.z.f,1.1+.5*Math.sin(u*3.14))}}
+ for(const w of K.weg){g.save();g.translate(w.x,w.y);g.rotate(w.r);schlinge(g,0,-10,w.f,.9);g.restore()}
+ g.textAlign='left';for(const x of K.txt){g.globalAlpha=Math.min(1,(.8-x.t)*4);g.fillStyle=x.c;g.font='800 40px Grandstander,cursive';g.fillText(x.s,x.x+30,56-x.t*36)}g.globalAlpha=1;g.restore()}
+/* ---------- Becherpong ---------- */
+const TB=(n,f)=>Array.from({length:6},(_,i)=>`<svg viewBox="0 0 100 100" aria-hidden="true" class="${i<n?'':'leer'}"><path d="M20 14H80L70 90H30Z" fill="${f}"/><ellipse cx="50" cy="15" rx="31" ry="9" fill="#fff"/></svg>`).join('');
+const pongStand=()=>{const[d,k]=S.stand();$('stand').innerHTML=`<div class="team"><b>Sissi</b><span role="img" aria-label="${6-k} Becher übrig">${TB(6-k,'#2f62c9')}</span></div><div class="team"><b>Yuna und Mika</b><span role="img" aria-label="${6-d} Becher übrig">${TB(6-d,'#d4213d')}</span></div>`};
+function pong(){phase='pong';if(!S.cats[0].hatSchal)S.schal();neuTafel('Becherpong','');S.geh('pong');pongStand()}
+const PT={nochmal:'Zweiter Ball. Du bist nochmal dran.',kat0:'Yuna zielt. Ganz ruhig.',kat1:'Mika ist dran. Volle Konzentration.',kurz:'Zu kurz. Zieh weiter zurück.',weit:'Zu weit. Weniger Kraft.',links:'Links vorbei.',rechts:'Rechts vorbei.',knapp:'Ganz knapp daneben.',vorbei:'Daneben! Glück gehabt.',patzer:'Mika ist der Ball aus der Pfote gerutscht.'};
+/* ---------- Das Geheimnis: vier Siegel ---------- */
+let dann=null;const RAETSEL=['Es passt nicht in eine Tasche. Aber vielleicht auf eine.','Du hast es dir mal gewünscht. Dein Bruder hat es sich gemerkt.','Es hat ein Datum. Und es piekst ein kleines bisschen.'];
+function raetsel(n,f){phase='raetsel';dann=()=>{dann=null;$('skip').hidden=false;document.body.classList.remove('nacht');$('tafel').classList.remove('geheim');f()};$('hand').style.opacity=0;document.body.classList.add('nacht');$('tafel').classList.add('geheim');S.geh('gift');$('skip').hidden=true;neuTafel(['Ein Siegel ist gebrochen','Noch zwei Siegel','Nur noch ein Siegel'][n-1],'');$('stand').innerHTML=`<div class="siegel" role="img" aria-label="${n} von 4 Siegeln gebrochen">${[1,2,3,4].map(i=>`<i class="${i<n?'weg':i==n?'jetzt':''}"></i>`).join('')}</div><button class="btn" id="weiter">Weiter</button>`;$('weiter').onclick=()=>dann&&dann();setTimeout(()=>S.bruch(n),900);
+ const t=RAETSEL[n-1],p=$('sp');p.setAttribute('aria-label',t);p.innerHTML=t.split(' ').map((w,i)=>`<span style="display:inline-block;animation:ab .5s ${1.3+i*.11}s var(--soft) both">${w}</span>`).join(' ')}
+function finale(){phase='finale';document.body.classList.add('nacht');$('skip').hidden=true;S.geh('gift');S.bruch(4);$('tafel').classList.add('geheim');neuTafel('Das letzte Siegel','Pssst. Gleich geht sie auf.');$('stand').innerHTML='';[['Drei',1500],['Zwei',2700],['Eins',3900]].forEach(([w,t])=>setTimeout(()=>{ruf(w);S.ruck()},t));setTimeout(()=>{$('tafel').style.visibility='hidden';S.oeffnen()},5100);setTimeout(()=>{document.body.classList.remove('nacht');enthuellen()},6000)}
+function volley(){phase='volley';$('hand').style.opacity=0;S.geh('volley');$('tafel').style.animation='none';void $('tafel').offsetWidth;$('tafel').style.animation='';$('sh').textContent='Jetzt Volleyball';$('sp').textContent='Fliegt der Ball zu dir, tipp ihn übers Netz zurück. Fünf Treffer!';$('stand').innerHTML=Array(5).fill(`<svg class="punkt" viewBox="0 0 100 100" aria-hidden="true">${M['Volleyball']}</svg>`).join('')}
+$('skip').onclick=()=>{if(phase=='raetsel')dann&&dann();else if(phase=='pet'||phase=='x')raetsel(1,stricken);else if(phase=='strick')raetsel(2,pong);else if(phase=='pong'||phase=='px')raetsel(3,volley);else finale()};
+let enth=false;
+function enthuellen(){if(enth)return;enth=true;phase='';$('hand').style.opacity=$('ring').style.opacity=$('ziel').style.opacity=0;
+ const fertig=()=>{$('spiel').hidden=true;document.body.dataset.s='stick';document.querySelector('meta[name=theme-color]').content='#ffd447';$('stick').style.clipPath='';S&&S.geh('strip');scrollTo(0,0);fadenbau();$('hh').focus({preventScroll:true});setTimeout(()=>blase=true,3500)};
+ $('stick').hidden=false;const z=S?S.scr(S.V(0,.6,-1.95)):[innerWidth/2,innerHeight/2],R=Math.hypot(innerWidth,innerHeight)*1.05;Ton.glanz();$('hoop').classList.add('open');
+ if(still||!S){fertig();return}$('spiel').style.zIndex=1;$('tafel').hidden=$('skip').hidden=true;const ring=document.createElement('div');ring.className='reif';document.body.append(ring);const h1=buch($('hh'));h1.classList.add('vor');let t0=0;const T=1900;
+ const lauf=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/T),e=u<.38?.17*(1-Math.pow(1-u/.38,3)):.17+.83*Math.pow((u-.38)/.62,2.6),r=Math.max(4,e*R),mx=z[0]+(innerWidth/2-z[0])*u,my=z[1]+(innerHeight/2-z[1])*u;$('stick').style.clipPath=`circle(${r}px at ${mx}px ${my}px)`;ring.style.cssText=`width:${2*r+26}px;height:${2*r+26}px;translate:${mx-r-13}px ${my-r-13}px;opacity:${u>.93?0:1}`;if(u<1)requestAnimationFrame(lauf);else{ring.remove();fertig();h1.classList.remove('vor');[0,1,2,3,4,5,6].forEach(i=>setTimeout(()=>Ton.stich(),i*110))}};$('stick').style.clipPath='circle(0px at 50% 50%)';requestAnimationFrame(lauf)}
+/* ---------- Schrift und roter Faden ---------- */
+function buch(h){if(h.dataset.b)return h;h.dataset.b=1;const t=h.textContent;h.setAttribute('aria-label',t);let i=0;h.innerHTML=t.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap;display:inline-block">${[...w].map(c=>`<span class="bu" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');return h}
+if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('vor');io.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});document.querySelectorAll('#stick h2').forEach(h=>{buch(h).classList.add('vor');io.observe(h)});}
+/* Brief: Satz für Satz beim Scrollen */
+const saetze=[...document.querySelectorAll('.satz')],BF=['#ff9dbb','#ffd447','#8fcbff','#b5ecce','#ff9dbb','#cbb5ff','#ffd447','#8fcbff','#ff9dbb','#b5ecce','#ff9dbb'];document.querySelectorAll('[data-mo]').forEach(e=>e.innerHTML=M[e.dataset.mo]);
+saetze.forEach(q=>{const p=q.querySelector('p');p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ')});if(still)$('brief').classList.add('flach');let bi=-1;
+function briefScroll(){if(still)return;const st=innerHeight*.62,r=$('brief').getBoundingClientRect(),t=Math.max(0,-r.top/st);if(r.top>innerHeight||r.bottom<0)return;const n=saetze.length,i=Math.min(n-1,Math.floor(t)),f=i==n-1?Math.min(1,t-i):t-i;if(i!=bi){bi=i;$('brief').style.setProperty('--bg',BF[i])}
+ saetze.forEach((q,k)=>{const an=k==i;q.style.visibility=an?'visible':'hidden';if(!an){if(k>i)q.querySelectorAll('.an').forEach(e=>e.classList.remove('an'));return}const w=q.querySelectorAll('p span'),z=Math.ceil((k==0?.12:.02)*w.length+f/.58*w.length);w.forEach((e,j)=>e.classList.toggle('an',j<z));const aus=k<n-1?Math.max(0,(f-.86)/.14):0,ein=k?Math.min(1,f/.12):1;q.style.opacity=Math.min(ein,1-aus);const m=q.firstElementChild;m.style.transform=`scale(${.55+.45*Math.min(1,.25+f*2.2)}) rotate(${(1-Math.min(1,.2+f*2))*-40}deg)`;q.style.transform=`translateY(${-aus*46+(1-ein)*30}px)`});if(i==n-1&&f>.55&&!briefScroll.h){briefScroll.h=1;for(let k=0;k<5;k++)setTimeout(()=>herzen(innerWidth*(.2+Math.random()*.6),innerHeight*(.45+Math.random()*.2),4),k*260)}}
+let stiche=[];
+function fadenbau(){const st=$('stick'),W=innerWidth,rand=W<760?13:Math.max(26,W*.026),o=e=>{let y=0;while(e&&e!=st){y+=e.offsetTop;e=e.offsetParent}return y},b=['brief','wahl','kat','jacke'].map(i=>o($(i))),fu=o(document.querySelector('footer'));let r=true,d=`M${W*.5} ${b[0]-150}C${W*.7} ${b[0]-60} ${W-rand} ${b[0]-90} ${W-rand} ${b[0]+70}`;
+ [...b.slice(1),fu].forEach(y=>{const a=r?W-rand:rand,z=r?rand:W-rand,s=r?-1:1,m=W/2,l=Math.min(56,W*.07);d+=`L${a} ${y-90}C${a} ${y+6} ${m-s*l*3} ${y-20} ${m} ${y}C${m+s*l*2.4} ${y+14} ${m+s*l*2} ${y-l*1.5} ${m+s*l*.4} ${y-l*1.25}C${m-s*l*1.2} ${y-l} ${m-s*l*.4} ${y+16} ${m+s*l*2} ${y+8}C${z-s*60} ${y-6} ${z} ${y+16} ${z} ${y+100}`;r=!r});
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const n=p.getTotalLength();stiche=[];for(let k=0;k<n;k+=24){const a=p.getPointAtLength(k),z=p.getPointAtLength(k+14);stiche.push([a.x,a.y,z.x,z.y])}let mx=0;stiche.forEach(s=>{mx=Math.max(mx,s[3]);s[4]=mx});faden()}
+let fk=-1;function faden(){if(document.body.dataset.s!='stick')return;const y=scrollY+innerHeight*.66;let k=0;while(k<stiche.length&&stiche[k][4]<y)k++;if(still)k=stiche.length;if(k!=fk){fk=k;const d=stiche.slice(0,k).map(s=>`M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${s[2].toFixed(1)} ${s[3].toFixed(1)}`).join('');document.querySelectorAll('#faden>path').forEach(p=>p.setAttribute('d',d||'M0 0'));const s=stiche[Math.max(0,k-1)];if(s)$('nadel').setAttribute('transform',`translate(${s[2]} ${s[3]}) rotate(${Math.atan2(s[3]-s[1],s[2]-s[0])*57.3})`)}briefScroll()}
+addEventListener('scroll',faden,{passive:true});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fk=-1;enth&&fadenbau()},200)});if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(document.body.dataset.s=='stick'){fk=-1;fadenbau()}});ro.observe($('wahl'))}
+document.querySelector('#hero .btn').onclick=e=>{e.preventDefault();scrollTo({top:$('brief').offsetTop+(still?0:innerHeight*.3),behavior:still?'auto':'smooth'})};
+/* ---------- Superkräfte ---------- */
+const MB={meer:P('M4 64C18 22 58 8 80 30C94 46 78 62 68 52C74 42 62 36 54 44C42 58 62 78 96 70V90H4Z','#3f9fe6',25)+L('M10 76Q24 66 38 76T66 78T94 78','#ffffff',5)+E(86,20,5,6,'#7fd6ff')+E(70,12,3.500,4.500,'#7fd6ff'),sterne:P('M60 8L70 32L95 34L76 51L82 76L60 62L38 76L44 51L25 34L50 32Z','#ffd447',35)+L('M30 66L8 90M42 76L28 94M22 56L4 70','#b48cff',5.500),pixel:[[1,1],[2,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[0,3],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[1,4],[2,4],[3,4],[4,4],[5,4],[6,4],[2,5],[3,5],[4,5],[5,5],[3,6],[4,6]].map(([x,y],i)=>`<rect x="${6+x*11}" y="${y*11}" width="11" height="11" fill="${sat(['#ff5f8f','#59c98d','#ffb52e'][(x+y)%3],0)}"/>`).join('')};
+document.querySelectorAll('#macht button').forEach(b=>{b.firstElementChild.innerHTML=MB[b.dataset.m];b.onclick=()=>{if(!S)return;weiter();const k=S.macht(b.dataset.m);document.querySelectorAll('#macht button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==k));if(k)ruf({meer:'Meereskraft!',sterne:'Sternenglanz!',pixel:'Pixelsprung!'}[k])}});
+/* ---------- Knöpfe ---------- */
+$('bpause').onclick=()=>{if(!S)return;S.pause=!S.pause;$('bpause').className=S.pause?'aus':'ein';$('bpause').setAttribute('aria-label',S.pause?'Bewegung fortsetzen':'Bewegung anhalten')};
+const weiter=()=>{if(S&&S.pause)$('bpause').click()};$('bball').onclick=()=>{weiter();S&&S.los('ball')};$('brolle').onclick=()=>{weiter();S&&S.los('spule')};
+let blase=false,gestr=false;
+/* ---------- 3D-Welt anschließen ---------- */
+window.start=()=>{S=window.Szene;if(!S){$('welt').hidden=true;$('bpause').hidden=true;return}if(still){S.pause=true;S.step(.02);S.draw();$('bpause').className='aus'}
+ let zug=null,lx=0,ly=0,unten=false,mc=0;
+ S.onPet=(c,x,y)=>{gestr=true;if(Math.random()<.4)herzen(x,y);const i=S.cats.indexOf(c);if(phase=='pet'){const e=$('s'+i);e&&e.style.setProperty('--v',c.pet);if(c.pet>=1&&!satt[i]){satt[i]=1;herzen(x,y,7);Ton.miau(i==0);if(satt[0]&&satt[1]){phase='x';$('hand').style.opacity=0;ruf('Schnurrrr');setTimeout(()=>raetsel(1,stricken),1500)}}else if(satt[i]!=satt[1-i])$('sp').textContent=S.cats[satt[0]?1:0].name+' will auch!'}};
+ S.onScore=n=>{document.querySelectorAll('.punkt').forEach((p,i)=>p.classList.toggle('da',i<n));ruf(['Stark!','Und rüber!','Schöner Pass!','Noch einer!','Matchball!'][n-1]);if(n==5)$('sp').textContent='Oh. Wo fliegt der denn hin?'};
+ S.onPong=(w)=>{if(phase!='pong')return;const c=S.cats[S.P.kat],sp=$('sp');if(w=='du')sp.textContent=S.P.runde==1?'Zieh nach hinten und lass los. Je weiter, desto stärker der Wurf.':`Runde ${S.P.runde}. Du bist dran, zwei Bälle.`;else if(PT[w])sp.textContent=PT[w];if(['kurz','weit','links','rechts','knapp'].includes(w))ruf({kurz:'Zu kurz',weit:'Zu weit',links:'Zu weit links',rechts:'Zu weit rechts',knapp:'Knapp!'}[w]);if(w=='patzer')ruf('Ups!');if(w=='treffer'){pongStand();ruf(['Drin!','Versenkt!','Eiskalt!','Sauber!'][Math.random()*4|0]);sp.textContent='Treffer! Ein Becher weniger bei den Katzen.'}if(w=='gegentor'){pongStand();ruf(c.name+' trifft!');sp.textContent=c.name+' hat einen deiner Becher erwischt.'}if(w=='sieg'||w=='niederlage'){phase='px';ruf(w=='sieg'?'Gewonnen!':'Verloren!');$('sh').textContent=w=='sieg'?'Du schlägst beide':'Yuna und Mika gewinnen';sp.textContent=w=='sieg'?'Die zwei wollen Revanche, diesmal am Netz.':'Macht nichts. Am Netz gibt es die Revanche.';setTimeout(()=>phase=='px'&&raetsel(3,volley),3000)}};
+ S.onHint=()=>{$('sp').textContent='Macht nichts, die zwei holen ihn. Tipp, sobald der Ring gelb wird.'};S.onGift=()=>phase=='volley'&&finale();
+ const tippen=(x,y)=>{if(document.body.dataset.s=='stick'){const o=S.B,[a,b]=S.scr(S.V(o.x,o.y,.12));if(Math.hypot(a-x,b-y)<58){o.on=16;o.vy=o.art=='ball'?8+Math.random()*3:4;o.vx=(a-x)*.06+(Math.random()-.5)*2;Ton.ball(.8);return true}}return false};
+ addEventListener('pointerdown',e=>{Ton.init();if(S.pause)return;const t=e.target;if(t.closest('button,a,input,dialog,#coat,#tafel'))return;unten=true;lx=e.clientX;ly=e.clientY;
+  if(phase=='pong'){zug=[lx,ly];return}
+  if(phase=='volley'){const[a,b]=S.scr(S.ball.position);if(S.F.ziel=='ich'&&Math.hypot(a-lx,b-ly)<190&&S.schlag()){return}}
+  if(tippen(lx,ly)){e.preventDefault();return}const c=S.wer(lx,ly);if(c&&phase!='volley'){S.streichel(c,.12,lx,ly);herzen(lx,ly,2);if(performance.now()-mc>2500){mc=performance.now();Ton.miau(c.key=='yuna')}}});
+ addEventListener('pointermove',e=>{if(zug)S.ziehen(e.clientX-zug[0],e.clientY-zug[1])});addEventListener('pointerup',()=>{if(zug){zug=null;S.los_()}});
+ addEventListener('pointerup',()=>unten=false);addEventListener('pointercancel',()=>unten=false);
+ addEventListener('pointermove',e=>{if(S.pause||phase=='volley'||phase=='pong'||S.mode=='lock'){document.body.classList.remove('hand');return}const frei=e.target.closest&&!e.target.closest('button,a,dialog,#coat,#tafel'),c=frei&&S.wer(e.clientX,e.clientY);document.body.classList.toggle('hand',!!c);const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(c&&(unten||e.pointerType=='mouse')&&d>7){S.streichel(c,Math.min(d,70)/900,e.clientX,e.clientY);lx=e.clientX;ly=e.clientY}});
+ addEventListener('keydown',e=>{if(phase=='strick'&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();masche(e.key=='ArrowLeft'?'w':'r')}if(phase=='volley'&&e.code=='Space'&&e.target.tagName!='BUTTON'){e.preventDefault();S.schlag()}});
+ S.nach=()=>{const F=S.F,r=$('ring'),z=$('ziel');if(phase=='volley'&&F.an&&F.ziel=='ich'&&F.u<1.05){const[x,y]=S.scr(F.b),k=Math.max(0,1-F.u);z.style.cssText=`opacity:.95;transform:translate(${x}px,${y}px)`;r.style.cssText=`opacity:1;transform:translate(${x}px,${y}px) scale(${.8+k*2.6})`;r.classList.toggle('jetzt',F.u>.55)}else r.style.opacity=z.style.opacity=0;
+  if(phase=='pet'){const c=S.cats[satt[0]?1:0],[x,y]=S.scr(S.ku(c));$('hand').style.transform=`translate(${x-20}px,${y-70}px)`}
+  const kb=$('kraftb'),zk=S.zugkraft;if(phase=='pong'&&zk>0){const[x,y]=S.scr(S.pongPos);kb.style.cssText=`opacity:1;transform:translate(${Math.min(innerWidth-50,x+58)}px,${Math.min(innerHeight-170,y-110)}px)`;kb.firstChild.style.transform=`scaleY(${zk})`}else kb.style.opacity=0;
+  const b=$('blase');if(blase&&!gestr&&document.body.dataset.s=='stick'){const c=S.cats[0],p=S.ku(c);p.y+=.58;const[x,y]=S.scr(p);b.textContent='Streichel mich!';b.style.opacity=x>70&&x<innerWidth-70?1:0;b.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}else b.style.opacity=0};
+};
+window.__k={stricken,pong,masche,treff(n){for(let i=0;i<n&&(K.lauf.length||K.q.length);i++)treffer(K.lauf.shift()||{x:RX,z:K.q.shift()},true)},step(t){for(let i=0;i<t/.03;i++)strickStep(.03);strickBild()},get K(){return K},get p(){return phase},finale,raetsel,rein,volley,enthuellen,streicheln,get S(){return S},ph:v=>phase=v};
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="katzen.js"></script>
+<script src="katze.js"></script>
+<script src="szene.js"></script>
+<script>window.start()</script>
+</body>
+</html>

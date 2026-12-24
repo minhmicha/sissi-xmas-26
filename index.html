@@ -25,6 +25,8 @@ body[data-s=stick] .btn::after{content:"";position:absolute;inset:5px;border:2px
 :focus-visible:not([tabindex="-1"]){outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--rose)!important}
 #welt{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none}
 body[data-s=stick] #welt{z-index:20;pointer-events:none}
+body:not([data-s=stick]){overscroll-behavior:none}
+@media(max-width:700px){body[data-s=stick] #welt{transition:translate .55s var(--soft)}body.leise #welt{translate:0 210px}body.leise #blase{opacity:0!important}}
 body.hand,body.hand *{cursor:grab!important}
 #ctl{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
 #ctl button{width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 #0d1f4226;transition:transform .2s var(--spring)}#ctl button:hover{transform:scale(1.1) rotate(-6deg)}
@@ -59,6 +61,7 @@ body.hand,body.hand *{cursor:grab!important}
 #tipp{min-height:30px;font:600 18px/1.35 Grandstander,cursive;margin-top:4px;text-shadow:0 1px 10px #1b235a99}
 #schloss.weg h1,#schloss.weg>p,#schloss.weg #tipp{opacity:0;transition:opacity .4s}
 @media(max-width:600px){#schloss>p{font-size:17px}#kette{margin-top:8px}}
+@media(max-width:700px) and (max-height:460px){#schloss{padding-top:14px}#schloss h1{font-size:28px}#schloss>p:not(#tipp){display:none}}
 </style>
 <main>
 <section class="ueber" id="schloss">
@@ -71,7 +74,9 @@ body.hand,body.hand *{cursor:grab!important}
 <style>
 #tafel{background:#fff;color:var(--ink);border-radius:24px;padding:16px 28px 14px;box-shadow:0 12px 40px #1b235a40;max-width:560px;animation:ab .7s var(--spring) both}
 #tafel h2{font-size:clamp(25px,3.2vw,34px)}#tafel p{margin-top:6px;font-size:17px}
-#stand{display:flex;gap:12px;justify-content:center;margin-top:10px}#spiel{padding-top:18px}@media(max-width:700px){#spiel{padding-top:74px}#tafel{padding:14px 18px 12px}#tafel p{font-size:16px}}
+#stand{display:flex;gap:12px;justify-content:center;margin-top:10px}#spiel{padding-top:18px}@media(max-width:700px){#spiel{padding:max(12px,env(safe-area-inset-top)) 12px 12px}#tafel{padding:13px 16px 11px;max-width:100%;border-radius:22px}#tafel h2{font-size:24px}#tafel p{font-size:16px;line-height:1.35}
+#stand{margin-top:8px}.siegel i{width:26px;height:26px}#tafel.geheim p{font-size:18px}#skip{left:12px;bottom:max(14px,env(safe-area-inset-bottom))}
+#ctl{top:auto!important;right:12px;bottom:max(14px,env(safe-area-inset-bottom))}body[data-s=stick] #ctl{position:absolute;top:12px!important;bottom:auto}}
 .schnurr{flex:1;max-width:170px;font:800 16px/1 Grandstander,cursive;text-align:left}.schnurr i{display:block;height:14px;border-radius:9px;background:#e8ebf6;margin-top:6px;overflow:hidden}.schnurr i::after{content:"";display:block;height:100%;border-radius:9px;background:var(--rose);width:calc(var(--v)*100%);transition:width .35s var(--soft)}
 .punkt{width:34px;height:34px;opacity:.25;filter:grayscale(1);transition:all .45s var(--spring)}.punkt.da{opacity:1;filter:none;rotate:360deg;scale:1.12}
 #ring{position:fixed;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;border:5px solid #fff;opacity:0;z-index:4;will-change:transform}#ring.jetzt{border-color:var(--sun);border-width:9px}
@@ -116,7 +121,7 @@ body:not([data-s=stick])::before{content:"";position:fixed;inset:0;background:#0
 .post .m{transform:scale(0) rotate(-90deg);transform-box:fill-box;transform-origin:center;transition:transform .7s var(--spring);transition-delay:calc(.5s + var(--i)*90ms);cursor:pointer}
 .open .post .m{transform:none}.post .m:hover{transform:scale(1.18) rotate(10deg)!important;transition-delay:0s}
 .post text{opacity:0;transition:opacity .7s .3s}.open .post text{opacity:1}
-@media(max-width:760px){#hero{padding-top:58px;align-items:start}#hero .in{grid-template-columns:minmax(0,1fr);text-align:center;gap:14px}#hoop{order:-1;width:100%;max-width:min(82vw,37svh)}#hero h1{font-size:clamp(54px,17.5vw,84px)}#hero p{margin:16px auto 18px;font-size:18px}}
+@media(max-width:760px){#hero{padding-top:58px;align-items:start}#hero .in{grid-template-columns:minmax(0,1fr);text-align:center;gap:14px}#hoop{order:-1;width:100%;max-width:min(78vw,30svh)}#hero h1{font-size:clamp(46px,min(17.5vw,10.5svh),84px)}#hero p{margin:12px auto 14px;font-size:17px;line-height:1.35}#hero{padding-block:max(20px,3.5svh) 140px}}
 </style>
 <section class="band" id="hero"><div class="in"><div><h1 id="hh" tabindex="-1" style="outline:0">Du lernst sticken!</h1><p>In einem echten Workshop, auf deine eigenen Klamotten. Vorher noch ein paar Worte.</p><a class="btn r" href="#brief">Weiterlesen</a></div>
 <svg id="hoop" viewBox="0 0 600 620" role="img" aria-label="Stickrahmen mit der Aufschrift Stickworkshop für Sissi"></svg></div></section>
@@ -174,7 +179,7 @@ dialog::backdrop{background:#1b2a4a99}dialog[open]{animation:auf .6s var(--sprin
 #mot button[aria-pressed=true]{background:var(--gelb);transform:scale(1.14)}#mot svg{width:100%;height:100%;display:block}
 #coat{width:100%;display:block;touch-action:manipulation}#coat [data-c]{cursor:crosshair}
 .sew{animation:sew .8s linear}@keyframes sew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@media(max-width:760px){#jacke .in{grid-template-columns:minmax(0,1fr)}#mot{max-width:none}}
+@media(max-width:760px){#jacke .in{grid-template-columns:minmax(0,1fr);text-align:center}#mot{max-width:none}#jacke .reihe{justify-content:center}}
 footer{--bg:var(--gelb)!important;text-align:center;padding-bottom:max(330px,44svh)!important}footer p{margin:18px auto 26px;font-size:20px}footer .reihe{justify-content:center}
 #macht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:30px auto 40px;gap:clamp(8px,2.4vw,28px)}#macht button{border:0;background:none;color:var(--ink);font:800 clamp(13.5px,1.7vw,20px)/1.1 Grandstander,cursive;padding:0;cursor:pointer}#macht svg{display:block;width:100%;aspect-ratio:1;margin:0 auto 12px;padding:20%;background:#fff;border-radius:50%;overflow:visible;transition:transform .4s var(--spring),background-color .25s}#macht button:hover svg{transform:translateY(-8px) rotate(-8deg)}#macht button[aria-pressed=true] svg{background:var(--pink);transform:scale(1.08)}
 </style>
@@ -323,6 +328,7 @@ function enthuellen(){if(enth)return;enth=true;phase='';$('hand').style.opacity=
  const lauf=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/T),e=u<.38?.17*(1-Math.pow(1-u/.38,3)):.17+.83*Math.pow((u-.38)/.62,2.6),r=Math.max(4,e*R),mx=z[0]+(innerWidth/2-z[0])*u,my=z[1]+(innerHeight/2-z[1])*u;$('stick').style.clipPath=`circle(${r}px at ${mx}px ${my}px)`;ring.style.cssText=`width:${2*r+26}px;height:${2*r+26}px;translate:${mx-r-13}px ${my-r-13}px;opacity:${u>.93?0:1}`;if(u<1)requestAnimationFrame(lauf);else{ring.remove();fertig();h1.classList.remove('vor');[0,1,2,3,4,5,6].forEach(i=>setTimeout(()=>Ton.stich(),i*110))}};$('stick').style.clipPath='circle(0px at 50% 50%)';requestAnimationFrame(lauf)}
 /* ---------- Schrift und roter Faden ---------- */
 function buch(h){if(h.dataset.b)return h;h.dataset.b=1;const t=h.textContent;h.setAttribute('aria-label',t);let i=0;h.innerHTML=t.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap;display:inline-block">${[...w].map(c=>`<span class="bu" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');return h}
+if('IntersectionObserver'in window){const da=new Set,lo=new IntersectionObserver(es=>{es.forEach(e=>da[e.isIntersecting?'add':'delete'](e.target));document.body.classList.toggle('leise',da.size>0)},{rootMargin:'-88% 0px 0px 0px'});['wahl','kat','jacke'].forEach(i=>lo.observe($(i)))}
 if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('vor');io.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});document.querySelectorAll('#stick h2').forEach(h=>{buch(h).classList.add('vor');io.observe(h)});}
 /* Brief: Satz für Satz beim Scrollen */
 const saetze=[...document.querySelectorAll('.satz')],BF=['#ff9dbb','#ffd447','#8fcbff','#b5ecce','#ff9dbb','#cbb5ff','#ffd447','#8fcbff','#ff9dbb','#b5ecce','#ff9dbb'];document.querySelectorAll('[data-mo]').forEach(e=>e.innerHTML=M[e.dataset.mo]);
@@ -354,7 +360,7 @@ window.start=()=>{S=window.Szene;if(!S){$('welt').hidden=true;$('bpause').hidden
  addEventListener('pointerdown',e=>{Ton.init();if(S.pause)return;const t=e.target;if(t.closest('button,a,input,dialog,#coat,#tafel'))return;unten=true;lx=e.clientX;ly=e.clientY;
   if(phase=='pong'){zug=[lx,ly];return}
   if(phase=='volley'){const[a,b]=S.scr(S.ball.position);if(S.F.ziel=='ich'&&Math.hypot(a-lx,b-ly)<190&&S.schlag()){return}}
-  if(tippen(lx,ly)){e.preventDefault();return}const c=S.wer(lx,ly);if(c&&phase!='volley'){S.streichel(c,.12,lx,ly);herzen(lx,ly,2);if(performance.now()-mc>2500){mc=performance.now();Ton.miau(c.key=='yuna')}}});
+  if(tippen(lx,ly)){e.preventDefault();return}const c=innerWidth<701&&document.body.classList.contains('leise')?null:S.wer(lx,ly);if(c&&phase!='volley'){S.streichel(c,.12,lx,ly);herzen(lx,ly,2);if(performance.now()-mc>2500){mc=performance.now();Ton.miau(c.key=='yuna')}}});
  addEventListener('pointermove',e=>{if(zug)S.ziehen(e.clientX-zug[0],e.clientY-zug[1])});addEventListener('pointerup',()=>{if(zug){zug=null;S.los_()}});
  addEventListener('pointerup',()=>unten=false);addEventListener('pointercancel',()=>unten=false);
  addEventListener('pointermove',e=>{if(S.pause||phase=='volley'||phase=='pong'||S.mode=='lock'){document.body.classList.remove('hand');return}const frei=e.target.closest&&!e.target.closest('button,a,dialog,#coat,#tafel'),c=frei&&S.wer(e.clientX,e.clientY);document.body.classList.toggle('hand',!!c);const d=Math.hypot(e.clientX-lx,e.clientY-ly);if(c&&(unten||e.pointerType=='mouse')&&d>7){S.streichel(c,Math.min(d,70)/900,e.clientX,e.clientY);lx=e.clientX;ly=e.clientY}});
@@ -368,9 +374,9 @@ window.__k={stricken,pong,masche,treff(n){for(let i=0;i<n&&(K.lauf.length||K.q.l
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="katzen.js"></script>
-<script src="katze.js"></script>
-<script src="szene.js"></script>
+<script src="katzen.js?v=2"></script>
+<script src="katze.js?v=2"></script>
+<script src="szene.js?v=2"></script>
 <script>window.start()</script>
 </body>
 </html>

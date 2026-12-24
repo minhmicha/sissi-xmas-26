@@ -84,11 +84,11 @@ function pongStep(dt){for(const e of P.q)e.t-=dt;const f=P.q.filter(e=>e.t<=0);P
   if(Math.abs(p.x)<.6&&p.z<1.85&&p.z>-1.2&&p.y<.51&&y0>.4&&P.v.y<0){p.y=.51;P.v.y*=-.60;P.v.z*=.75;if(!P.auf){P.auf=1;P.erst=p.clone()}}
   if(p.y<.08||P.t>4||p.z<-5||p.z>5){if(p.y<.12)spritz(V(p.x,.1,p.z),10,['#ffffff'],.9);const e=P.erst||p,d=wer=='du'?Math.abs(e.x)>.5?(e.x>0?'rechts':'links'):e.z>-.2?'kurz':e.z<-1?'weit':'knapp':P.pat?'patzer':'vorbei';P.flug=null;P.erst=null;P.auf=0;pong.visible=false;api.onPong(d);spaeter(.75,weiter)}}
  for(const b of[...becher,...mein]){const u=b.userData;if(!u.weg)continue;u.weg+=dt;b.scale.setScalar(Math.max(.001,1-Math.max(0,u.weg-.3)*3.2));b.position.y=.572+Math.sin(Math.min(1,u.weg*2.4)*3.14)*.16;b.rotation.y+=dt*6;if(u.weg>.7)b.visible=false}}
-let qmax=9,W,H,mode='lock',half=5,vis=5,px=150,cp=V(0,1.15,5.2),ct=V(0,1.25,0),cpG=cp.clone(),ctG=ct.clone(),mouse=V(0,1,6);
+let auf=-1;let qmax=9,W,H,mode='lock',half=5,vis=5,px=150,cp=V(0,1.15,5.2),ct=V(0,1.25,0),cpG=cp.clone(),ctG=ct.clone(),mouse=V(0,1,6);
 // Handy: Die Szene bekommt nur den freien Platz zwischen Tafel und unterem Rand.
 let ft=0,fb=0,ftG=0,fbG=0,fk='',fmax=0;const el=i=>document.getElementById(i),schmal=()=>W<700&&mode!='strip',
  HK={lock:[1.95,1.78,.86,0,.25],pet:[2.35,2.1,.93,0,.3],gift:[2.5,2.1,.95,-1.75,.3],volley:[3.0,2.7,1.2,0,.35]};
-function messen(){if(!schmal())return false;const t=el(mode=='lock'?'tipp':'tafel');let o=0,u=16;if(t&&t.offsetHeight&&t.style.visibility!='hidden'){const k=mode+(mode=='lock'?'':el('sh').textContent)+W+H;if(k!=fk){fk=k;fmax=0}fmax=Math.max(fmax,t.offsetTop+t.offsetHeight+(mode=='lock'?0:8));o=fmax;u=mode=='lock'?14:76}
+function messen(){if(!schmal()||(mode=='gift'&&auf>=0))return false;const t=el(mode=='lock'?'tipp':'tafel');let o=0,u=16;if(t&&t.offsetHeight&&t.style.visibility!='hidden'){const k=mode+(mode=='lock'?'':el('sh').textContent)+W+H;if(k!=fk){fk=k;fmax=0}fmax=Math.max(fmax,t.offsetTop+t.offsetHeight+(mode=='lock'?0:8));o=fmax;u=mode=='lock'?14:76}
  if(H-o-u<190)o=Math.max(0,H-u-190);if(o==ftG&&u==fbG)return false;ftG=o;fbG=u;return true}
 function rahmen(k){if(!schmal()){if(cam.view&&cam.view.enabled){cam.clearViewOffset();cam.aspect=W/H;cam.updateProjectionMatrix()}ft=fb=0;return}ft+=(ftG-ft)*k;fb+=(fbG-fb)*k;const h=H-ft-fb;cam.setViewOffset(W,h,0,-ft,W,H)}
 function size(){W=innerWidth;H=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,handy?1.75:2,qmax));R.setSize(W,H,false);cam.aspect=W/H;messen();lage();rahmen(1)}
@@ -114,7 +114,7 @@ function zuMir(von){const w=W/H<.8?.32:1.15;wurf(V(rand(-w,w),1.02,2.35),1.75,ra
 function an(){const z=F.ziel;if(z===0||z===1){const c=cats[z];Ton.ball(.8);if(Math.random()<.35)Ton.miau(z==0);c.nach=.3;if(F.von=='ich'&&Math.random()<.5)zuKatze(1-z,z);else zuMir(z)}
  else if(z=='geschenk'){F.an=false;ball.visible=false;api.onGift()}
  else if(z=='boden'){Ton.ball(.5);api.onHint('daneben');zuKatze(Math.random()<.5?0:1,'boden')}}
-let auf=-1;
+
 function schlag(){if(!F.an||F.ziel!='ich'||F.u<.55)return false;F.score++;Ton.ball(1.1);gh=1;if(F.score>=5){cats.forEach(c=>c.gx=kx(cats.indexOf(c)));wurf(V(0,.72,-1.95),1.9,3,'geschenk','ich')}else zuKatze(Math.random()<.5?0:1,'ich');api.onScore(F.score);return true}
 let gh=0;
 /* ---- Seite: Spielzeug ---- */

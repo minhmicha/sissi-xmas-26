@@ -112,7 +112,7 @@ body:not([data-s=stick])::before{content:"";position:fixed;inset:0;background:#0
 #faden{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
 .btn.r{background:var(--rose);color:#fff;box-shadow:0 5px 0 #96102f,0 12px 24px #0d1f4226}.btn.r:hover{box-shadow:0 8px 0 #96102f,0 18px 28px #0d1f4226}body[data-s=stick] .btn.r::after{border-color:#ffffff80}
 .bu{display:inline-block;transition:transform .6s var(--spring),opacity .3s;transition-delay:calc(var(--i)*26ms)}.vor .bu{transform:translateY(.7em) rotate(14deg) scale(.6);opacity:0}.bu:hover{transform:translateY(-.12em) rotate(-7deg);transition-delay:0s}
-.reif{position:fixed;left:0;top:0;z-index:6;border-radius:50%;pointer-events:none;border:26px solid #d9a468;box-shadow:inset 0 0 0 3px #8a5a2d,0 0 0 3px #8a5a2d,0 20px 60px #0d1f4288}
+.reif{position:fixed;left:0;top:0;z-index:30;width:400px;height:400px;border-radius:50%;pointer-events:none;background:#ffd447;border:28px solid #d9a468;box-shadow:inset 0 0 0 4px #8a5a2d,0 0 0 4px #8a5a2d;will-change:transform;transform:scale(0)}
 #hero{min-height:100svh;display:grid;align-items:center;padding-block:70px 190px;overflow:hidden}
 #hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;width:100%}
 #hero h1{font-size:clamp(58px,10.4vw,150px);line-height:.88;letter-spacing:-.02em;color:var(--rose)}
@@ -323,9 +323,18 @@ $('skip').onclick=()=>{if(phase=='raetsel')dann&&dann();else if(phase=='pet'||ph
 let enth=false;
 function enthuellen(){if(enth)return;enth=true;phase='';$('hand').style.opacity=$('ring').style.opacity=$('ziel').style.opacity=0;
  const fertig=()=>{$('spiel').hidden=true;document.body.dataset.s='stick';document.querySelector('meta[name=theme-color]').content='#ffd447';$('stick').style.clipPath='';S&&S.geh('strip');scrollTo(0,0);fadenbau();$('hh').focus({preventScroll:true});setTimeout(()=>blase=true,3500)};
- $('stick').hidden=false;const z=S?S.scr(S.V(0,.6,-1.95)):[innerWidth/2,innerHeight/2],R=Math.hypot(innerWidth,innerHeight)*1.05;Ton.glanz();$('hoop').classList.add('open');
- if(still||!S){fertig();return}$('spiel').style.zIndex=1;$('tafel').hidden=$('skip').hidden=true;const ring=document.createElement('div');ring.className='reif';document.body.append(ring);const h1=buch($('hh'));h1.classList.add('vor');let t0=0;const T=1900;
- const lauf=t=>{t0=t0||t;const u=Math.min(1,(t-t0)/T),e=u<.38?.17*(1-Math.pow(1-u/.38,3)):.17+.83*Math.pow((u-.38)/.62,2.6),r=Math.max(4,e*R),mx=z[0]+(innerWidth/2-z[0])*u,my=z[1]+(innerHeight/2-z[1])*u;$('stick').style.clipPath=`circle(${r}px at ${mx}px ${my}px)`;ring.style.cssText=`width:${2*r+26}px;height:${2*r+26}px;translate:${mx-r-13}px ${my-r-13}px;opacity:${u>.93?0:1}`;if(u<1)requestAnimationFrame(lauf);else{ring.remove();fertig();h1.classList.remove('vor');[0,1,2,3,4,5,6].forEach(i=>setTimeout(()=>Ton.stich(),i*110))}};$('stick').style.clipPath='circle(0px at 50% 50%)';requestAnimationFrame(lauf)}
+ const auftritt=()=>{$('hoop').classList.add('open')};
+ if(still||!S){$('stick').hidden=false;fertig();auftritt();return}
+ const z=S.scr(S.V(0,.6,-1.95)),W=innerWidth,H=innerHeight,voll=Math.hypot(W,H)*.6/172,reif=document.createElement('div'),welt=$('welt');Ton.glanz();
+ $('ctl').style.visibility='hidden';$('tafel').hidden=$('skip').hidden=true;reif.className='reif';document.body.append(reif);
+ const at=(x,y,k,d)=>`translate(${x-200}px,${y-200}px) rotate(${d}deg) scale(${k})`,mx=W/2,my=Math.min(z[1],H*.46);
+ const an=reif.animate([{transform:at(z[0],z[1],.02,-120),easing:'cubic-bezier(.2,.9,.3,1)'},{transform:at(mx,my,.46,8),offset:.3,easing:'ease-in-out'},{transform:at(mx,my,.40,-4),offset:.52,easing:'cubic-bezier(.6,0,.7,.4)'},{transform:at(mx,H/2,voll,0)}],{duration:2100,fill:'forwards'});
+ const weiter=()=>{if(weiter.da)return;weiter.da=1;/* alles unter der gelben Fläche umbauen */
+  welt.style.opacity=0;$('stick').hidden=false;const h1=buch($('hh'));h1.classList.add('vor');const teile=[...document.querySelectorAll('#hero p,#hero .btn')];teile.forEach(e=>e.style.opacity=0);$('hoop').style.opacity=0;fertig();
+  setTimeout(()=>{welt.style.opacity='';$('hoop').style.opacity='';$('hoop').animate([{scale:.2,opacity:0},{scale:1.07,opacity:1,offset:.6},{scale:1}],{duration:750,easing:'cubic-bezier(.2,.8,.3,1)'});auftritt();
+   reif.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}).onfinish=()=>reif.remove();
+   setTimeout(()=>h1.classList.remove('vor'),350);teile.forEach((e,i)=>{setTimeout(()=>{e.style.opacity='';e.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:450,easing:'ease-out'})},900+i*160)});setTimeout(()=>{$('ctl').style.visibility=''},900)},220)};
+ an.onfinish=weiter;setTimeout(weiter,window.__hold?6e4:2600)}
 /* ---------- Schrift und roter Faden ---------- */
 function buch(h){if(h.dataset.b)return h;h.dataset.b=1;const t=h.textContent;h.setAttribute('aria-label',t);let i=0;h.innerHTML=t.split(' ').map(w=>`<span aria-hidden="true" style="white-space:nowrap;display:inline-block">${[...w].map(c=>`<span class="bu" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');return h}
 if('IntersectionObserver'in window){const da=new Set,lo=new IntersectionObserver(es=>{es.forEach(e=>da[e.isIntersecting?'add':'delete'](e.target));document.body.classList.toggle('leise',da.size>0)},{rootMargin:'-88% 0px 0px 0px'});['wahl','kat','jacke'].forEach(i=>lo.observe($(i)))}
@@ -339,7 +348,7 @@ let stiche=[];
 function fadenbau(){const st=$('stick'),W=innerWidth,rand=W<760?13:Math.max(26,W*.026),o=e=>{let y=0;while(e&&e!=st){y+=e.offsetTop;e=e.offsetParent}return y},b=['brief','wahl','kat','jacke'].map(i=>o($(i))),fu=o(document.querySelector('footer'));let r=true,d=`M${W*.5} ${b[0]-150}C${W*.7} ${b[0]-60} ${W-rand} ${b[0]-90} ${W-rand} ${b[0]+70}`;
  [...b.slice(1),fu].forEach(y=>{const a=r?W-rand:rand,z=r?rand:W-rand,s=r?-1:1,m=W/2,l=Math.min(56,W*.07);d+=`L${a} ${y-90}C${a} ${y+6} ${m-s*l*3} ${y-20} ${m} ${y}C${m+s*l*2.4} ${y+14} ${m+s*l*2} ${y-l*1.5} ${m+s*l*.4} ${y-l*1.25}C${m-s*l*1.2} ${y-l} ${m-s*l*.4} ${y+16} ${m+s*l*2} ${y+8}C${z-s*60} ${y-6} ${z} ${y+16} ${z} ${y+100}`;r=!r});
  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const n=p.getTotalLength();stiche=[];for(let k=0;k<n;k+=24){const a=p.getPointAtLength(k),z=p.getPointAtLength(k+14);stiche.push([a.x,a.y,z.x,z.y])}let mx=0;stiche.forEach(s=>{mx=Math.max(mx,s[3]);s[4]=mx});faden()}
-let fk=-1;function faden(){if(document.body.dataset.s!='stick')return;const y=scrollY+innerHeight*.66;let k=0;while(k<stiche.length&&stiche[k][4]<y)k++;if(still)k=stiche.length;if(k!=fk){fk=k;const d=stiche.slice(0,k).map(s=>`M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${s[2].toFixed(1)} ${s[3].toFixed(1)}`).join('');document.querySelectorAll('#faden>path').forEach(p=>p.setAttribute('d',d||'M0 0'));const s=stiche[Math.max(0,k-1)];if(s)$('nadel').setAttribute('transform',`translate(${s[2]} ${s[3]}) rotate(${Math.atan2(s[3]-s[1],s[2]-s[0])*57.3})`)}briefScroll()}
+let fk=-1;function faden(){if(document.body.dataset.s!='stick')return;const y=scrollY+innerHeight*.66;let k=0;while(k<stiche.length&&stiche[k][4]<y)k++;if(still)k=stiche.length;if(k!=fk){fk=k;const d=stiche.slice(0,k).map(s=>`M${s[0].toFixed(1)} ${s[1].toFixed(1)}L${s[2].toFixed(1)} ${s[3].toFixed(1)}`).join('');document.querySelectorAll('#faden>path').forEach(p=>p.setAttribute('d',d||'M0 0'));$('nadel').style.opacity=k>1?1:0;const s=stiche[Math.max(0,k-1)];if(s)$('nadel').setAttribute('transform',`translate(${s[2]} ${s[3]}) rotate(${Math.atan2(s[3]-s[1],s[2]-s[0])*57.3})`)}briefScroll()}
 addEventListener('scroll',faden,{passive:true});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fk=-1;enth&&fadenbau()},200)});if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(document.body.dataset.s=='stick'){fk=-1;fadenbau()}});ro.observe($('wahl'))}
 document.querySelector('#hero .btn').onclick=e=>{e.preventDefault();scrollTo({top:$('brief').offsetTop+(still?0:innerHeight*.3),behavior:still?'auto':'smooth'})};
 /* ---------- Superkräfte ---------- */
@@ -374,9 +383,9 @@ window.__k={stricken,pong,masche,treff(n){for(let i=0;i<n&&(K.lauf.length||K.q.l
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="katzen.js?v=2"></script>
-<script src="katze.js?v=2"></script>
-<script src="szene.js?v=2"></script>
+<script src="katzen.js?v=3"></script>
+<script src="katze.js?v=3"></script>
+<script src="szene.js?v=3"></script>
 <script>window.start()</script>
 </body>
 </html>
